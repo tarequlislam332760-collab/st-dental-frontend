@@ -32,7 +32,7 @@ const ManageAppointments = ({ lang }) => {
         await axios.delete(`https://st-dental-backend.vercel.app/api/appointments/${id}`);
         fetchAppointments(); 
       } catch (err) {
-        alert(lang === 'bn' ? "ডিলিট করতে ব্যর্থ হয়েছে" : "Failed to delete");
+        alert(lang === 'bn' ? "ডিলিট করতে ব্যর্থ হয়েছে" : "Failed to delete");
       }
     }
   };
@@ -73,21 +73,21 @@ const ManageAppointments = ({ lang }) => {
       h1: "রোগীর বিবরণ", 
       h2: "শিডিউল তথ্য", 
       h3: "অ্যাকশন",
-      noData: "কোনো অ্যাপয়েন্টমেন্ট পাওয়া যায়নি।",
+      noData: "কোনো অ্যাপয়েন্টমেন্ট পাওয়া যায়নি।",
       loading: "অ্যাপয়েন্টমেন্ট লোড হচ্ছে..."
     }
   }[lang];
 
   return (
     <div className="w-full overflow-hidden">
-      <h3 className="text-xl md:text-2xl font-black text-[#D4AF37] uppercase mb-6 md:mb-8 tracking-tighter italic">
+      <h3 className="text-xl md:text-2xl font-black text-cyan-400 uppercase mb-6 md:mb-8 tracking-tighter italic">
         {t.title}
       </h3>
       
-      <div className="bg-[#111111] rounded-[24px] md:rounded-3xl overflow-hidden border border-[#D4AF37]/10">
+      <div className="bg-[#111111] rounded-[24px] md:rounded-3xl overflow-hidden border border-cyan-500/10">
         <div className="overflow-x-auto">
           <table className="w-full text-left min-w-[550px]">
-            <thead className="bg-[#D4AF37]/10 text-[#D4AF37] text-[10px] md:text-xs uppercase tracking-widest font-bold">
+            <thead className="bg-cyan-500/10 text-cyan-400 text-[10px] md:text-xs uppercase tracking-widest font-bold">
               <tr>
                 <th className="p-4 md:p-6">{t.h1}</th>
                 <th className="p-4 md:p-6">{t.h2}</th>
@@ -105,7 +105,7 @@ const ManageAppointments = ({ lang }) => {
                   <td className="p-4 md:p-6">
                     {editingId === appt._id ? (
                       <input 
-                        className="bg-black/50 border border-[#D4AF37]/30 text-white text-sm p-2 rounded w-full outline-none focus:border-[#D4AF37]" 
+                        className="bg-black/50 border border-cyan-500/30 text-white text-sm p-2 rounded w-full outline-none focus:border-cyan-400" 
                         value={editData.name}
                         onChange={(e) => setEditData({...editData, name: e.target.value})}
                       />
@@ -123,7 +123,7 @@ const ManageAppointments = ({ lang }) => {
                       {editingId === appt._id ? (
                         <div className="flex flex-col gap-2">
                            <select 
-                            className="bg-black/50 border border-[#D4AF37]/30 text-white text-xs p-1 rounded outline-none"
+                            className="bg-black/50 border border-cyan-500/30 text-white text-xs p-1 rounded outline-none"
                             value={editData.service}
                             onChange={(e) => setEditData({...editData, service: e.target.value})}
                           >
@@ -133,7 +133,7 @@ const ManageAppointments = ({ lang }) => {
                           </select>
                           <input 
                             type="text"
-                            className="bg-black/50 border border-[#D4AF37]/30 text-white text-xs p-1 rounded outline-none"
+                            className="bg-black/50 border border-cyan-500/30 text-white text-xs p-1 rounded outline-none"
                             value={editData.appointmentDate}
                             onChange={(e) => setEditData({...editData, appointmentDate: e.target.value})}
                             placeholder="Date"
@@ -141,7 +141,7 @@ const ManageAppointments = ({ lang }) => {
                         </div>
                       ) : (
                         <>
-                          <span className="text-[#D4AF37] text-xs font-bold uppercase">{appt.service}</span>
+                          <span className="text-cyan-400 text-xs font-bold uppercase">{appt.service}</span>
                           <div className="flex items-center gap-3 text-[10px] text-gray-500 uppercase font-medium">
                             <span className="flex items-center gap-1"><Calendar size={10}/> {appt.appointmentDate || appt.date || 'N/A'}</span>
                             <span className="flex items-center gap-1"><Clock size={10}/> {appt.timeSlot || appt.time || 'N/A'}</span>
