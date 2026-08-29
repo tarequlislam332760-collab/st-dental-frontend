@@ -43,11 +43,11 @@ const ImageInputField = ({ value, onChange }) => {
       {/* Mode Toggle */}
       <div className="flex rounded-xl overflow-hidden border border-white/10 w-fit">
         <button type="button" onClick={() => setMode('url')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'url' ? 'bg-[#D4AF37] text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'url' ? 'bg-cyan-500 text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
           <Link size={11} /> URL
         </button>
         <button type="button" onClick={() => setMode('upload')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'upload' ? 'bg-[#D4AF37] text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'upload' ? 'bg-cyan-500 text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
           <Upload size={11} /> আপলোড
         </button>
       </div>
@@ -56,9 +56,9 @@ const ImageInputField = ({ value, onChange }) => {
         <div className="flex gap-3 items-start">
           <input type="text" value={value || ''} onChange={e => onChange(e.target.value)}
             placeholder="https://image-link.com/photo.jpg"
-            className="flex-1 bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-[#D4AF37] text-white" />
+            className="flex-1 bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" />
           {value && (
-            <img src={value} alt="Preview" className="w-20 h-16 object-cover rounded-xl border border-[#D4AF37]/30 shrink-0"
+            <img src={value} alt="Preview" className="w-20 h-16 object-cover rounded-xl border border-cyan-500/30 shrink-0"
               onError={e => e.target.src = 'https://via.placeholder.com/400'} />
           )}
         </div>
@@ -68,13 +68,13 @@ const ImageInputField = ({ value, onChange }) => {
         <>
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
           <button type="button" onClick={() => fileRef.current.click()} disabled={uploading}
-            className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-[#D4AF37]/30 rounded-2xl py-5 text-[#D4AF37] text-xs font-black uppercase hover:border-[#D4AF37] hover:bg-[#D4AF37]/5 transition-all">
+            className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-cyan-500/30 rounded-2xl py-5 text-cyan-400 text-xs font-black uppercase hover:border-cyan-400 hover:bg-cyan-500/5 transition-all">
             <Upload size={18} />
             {uploading ? 'Cloudinary তে আপলোড হচ্ছে...' : 'ছবি বেছে নিন'}
           </button>
           {value && (
             <div className="relative group">
-              <img src={value} alt="Preview" className="w-full max-h-40 object-cover rounded-xl border border-[#D4AF37]/30"
+              <img src={value} alt="Preview" className="w-full max-h-40 object-cover rounded-xl border border-cyan-500/30"
                 onError={e => e.target.src = 'https://via.placeholder.com/400'} />
               <button type="button" onClick={() => onChange('')}
                 className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-all">
@@ -141,7 +141,7 @@ const ManageBlogs = ({ lang }) => {
       {/* Form */}
       <div className="bg-[#111111] p-6 md:p-10 rounded-[35px] border border-white/5 shadow-2xl">
         <div className="flex justify-between items-center mb-8">
-          <h3 className="text-xl font-black text-[#D4AF37] uppercase italic">
+          <h3 className="text-xl font-black text-cyan-400 uppercase italic">
             {isEditing ? (lang === 'bn' ? "ব্লগ এডিট করুন" : "Edit Blog") : (lang === 'bn' ? "নতুন ব্লগ আপলোড করুন" : "Upload New Blog")}
           </h3>
           {isEditing && (
@@ -157,12 +157,12 @@ const ManageBlogs = ({ lang }) => {
             <div className="flex flex-col gap-2">
               <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Type size={12} /> Title</label>
               <input required type="text" value={blogData.title} onChange={e => setBlogData({ ...blogData, title: e.target.value })}
-                className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-[#D4AF37] text-white" placeholder="Blog Title..." />
+                className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="Blog Title..." />
             </div>
             <div className="flex flex-col gap-2">
               <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Layout size={12} /> Category</label>
               <select value={blogData.category} onChange={e => setBlogData({ ...blogData, category: e.target.value })}
-                className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-[#D4AF37] text-white">
+                className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white">
                 <option value="Dental Care">Dental Care</option>
                 <option value="Skin Care">Skin Care</option>
                 <option value="Surgery">Surgery</option>
@@ -180,11 +180,11 @@ const ManageBlogs = ({ lang }) => {
           <div className="flex flex-col gap-2">
             <label className="text-[10px] uppercase font-bold text-gray-500">Content Description</label>
             <textarea required rows="5" value={blogData.content} onChange={e => setBlogData({ ...blogData, content: e.target.value })}
-              className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-[#D4AF37] text-white" placeholder="Write blog content here..."></textarea>
+              className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="Write blog content here..."></textarea>
           </div>
 
           <button disabled={loading} type="submit"
-            className="bg-[#D4AF37] text-black font-black uppercase py-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all">
+            className="bg-cyan-500 text-black font-black uppercase py-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-white transition-all">
             <Save size={18} />
             {loading ? "Processing..." : (isEditing ? (lang === 'bn' ? "আপডেট করুন" : "Update Blog") : (lang === 'bn' ? "পাবলিশ করুন" : "Publish Blog"))}
           </button>
@@ -194,7 +194,7 @@ const ManageBlogs = ({ lang }) => {
       {/* Blog List */}
       <div className="bg-[#111111] rounded-[35px] border border-white/5 overflow-hidden shadow-2xl">
         <div className="p-6 border-b border-white/5">
-          <h3 className="text-[#D4AF37] font-black uppercase tracking-widest text-sm italic">
+          <h3 className="text-cyan-400 font-black uppercase tracking-widest text-sm italic">
             {lang === 'bn' ? "ব্লগ লিস্ট" : "Blog List"}
           </h3>
         </div>
@@ -218,7 +218,7 @@ const ManageBlogs = ({ lang }) => {
                   </td>
                   <td className="p-6 font-bold text-gray-200 min-w-[200px]">{blog.title}</td>
                   <td className="p-6">
-                    <span className="text-[#D4AF37] text-[10px] font-black uppercase border border-[#D4AF37]/20 px-3 py-1 rounded-full whitespace-nowrap">
+                    <span className="text-cyan-400 text-[10px] font-black uppercase border border-cyan-500/20 px-3 py-1 rounded-full whitespace-nowrap">
                       {blog.category}
                     </span>
                   </td>
