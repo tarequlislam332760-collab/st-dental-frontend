@@ -37,7 +37,7 @@ const ManageReviews = ({ lang = 'bn' }) => {
       await axios.put(`https://st-dental-backend.vercel.app/api/reviews/${id}`, editData);
       setEditingId(null);
       fetchReviews();
-      alert(lang === 'bn' ? "রিভিউ আপডেট হয়েছে" : "Review updated");
+      alert(lang === 'bn' ? "রিভিউ আপডেট হয়েছে" : "Review updated");
     } catch (err) { alert("Update failed"); }
   };
 
@@ -48,7 +48,7 @@ const ManageReviews = ({ lang = 'bn' }) => {
 
   return (
     <div className="w-full overflow-hidden">
-      <h3 className="text-xl md:text-2xl font-black text-[#D4AF37] uppercase mb-6 md:mb-8 tracking-tighter italic">{t.title}</h3>
+      <h3 className="text-xl md:text-2xl font-black text-cyan-400 uppercase mb-6 md:mb-8 tracking-tighter italic">{t.title}</h3>
       {loading ? (
         <div className="flex justify-center py-10"><p className="text-gray-500 italic animate-pulse">Loading reviews...</p></div>
       ) : (
@@ -57,27 +57,27 @@ const ManageReviews = ({ lang = 'bn' }) => {
             <p className="text-gray-500 col-span-full text-center py-10 border border-dashed border-white/10 rounded-3xl">{t.noData}</p>
           ) : (
             reviews.map((rev) => (
-              <div key={rev._id} className="bg-[#111111] p-5 md:p-6 rounded-[24px] md:rounded-3xl border border-[#D4AF37]/10 hover:border-[#D4AF37]/30 transition-all duration-300 flex flex-col justify-between">
+              <div key={rev._id} className="bg-[#111111] p-5 md:p-6 rounded-[24px] md:rounded-3xl border border-cyan-500/10 hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between">
                 <div>
                   {editingId === rev._id ? (
                     <div className="space-y-3 mb-4">
                       <textarea 
-                        className="w-full bg-black/50 border border-[#D4AF37]/30 text-white p-2 rounded-xl text-sm outline-none"
+                        className="w-full bg-black/50 border border-cyan-500/30 text-white p-2 rounded-xl text-sm outline-none"
                         value={editData.text}
                         onChange={(e) => setEditData({...editData, text: e.target.value})}
                       />
                       <input 
                         type="number" max="5" min="1"
-                        className="bg-black/50 border border-[#D4AF37]/30 text-white p-1 rounded-lg w-16"
+                        className="bg-black/50 border border-cyan-500/30 text-white p-1 rounded-lg w-16"
                         value={editData.rating}
                         onChange={(e) => setEditData({...editData, rating: parseInt(e.target.value)})}
                       />
                     </div>
                   ) : (
                     <>
-                      <div className="flex text-[#D4AF37] mb-3 md:mb-4">
+                      <div className="flex text-cyan-400 mb-3 md:mb-4">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} size={14} fill={i < rev.rating ? "#D4AF37" : "none"} className={i < rev.rating ? "text-[#D4AF37]" : "text-gray-600"} />
+                          <Star key={i} size={14} fill={i < rev.rating ? "#22D3EE" : "none"} className={i < rev.rating ? "text-cyan-400" : "text-gray-600"} />
                         ))}
                       </div>
                       <p className="text-gray-300 italic mb-6 leading-relaxed text-sm md:text-base break-words">"{rev.text || rev.comment}"</p>
@@ -94,7 +94,7 @@ const ManageReviews = ({ lang = 'bn' }) => {
                       </>
                     ) : (
                       <>
-                        <button onClick={() => {setEditingId(rev._id); setEditData({text: rev.text || rev.comment, rating: rev.rating})}} className="text-yellow-500"><Edit size={16}/></button>
+                        <button onClick={() => {setEditingId(rev._id); setEditData({text: rev.text || rev.comment, rating: rev.rating})}} className="text-cyan-400"><Edit size={16}/></button>
                         <button onClick={() => handleDelete(rev._id)} className="text-red-500"><Trash2 size={16}/></button>
                       </>
                     )}
