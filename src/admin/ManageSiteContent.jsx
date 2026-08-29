@@ -60,16 +60,16 @@ const ImageUploadField = ({ label, value, onChange }) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">{label}</label>
+      <label className="text-[10px] uppercase font-black tracking-widest text-cyan-400">{label}</label>
 
       {/* Mode Toggle */}
       <div className="flex rounded-xl overflow-hidden border border-white/10 w-fit">
         <button type="button" onClick={() => setMode('url')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'url' ? 'bg-[#D4AF37] text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'url' ? 'bg-cyan-500 text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
           <Link size={11} /> URL
         </button>
         <button type="button" onClick={() => setMode('upload')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'upload' ? 'bg-[#D4AF37] text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-black uppercase transition-all ${mode === 'upload' ? 'bg-cyan-500 text-black' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
           <Upload size={11} /> আপলোড
         </button>
       </div>
@@ -78,14 +78,14 @@ const ImageUploadField = ({ label, value, onChange }) => {
         <input type="text" placeholder="Image URL paste করুন"
           value={value?.startsWith('data:') ? '' : (value || '')}
           onChange={e => onChange(e.target.value)}
-          className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-[#D4AF37] w-full" />
+          className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-cyan-400 w-full" />
       )}
 
       {mode === 'upload' && (
         <>
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
           <button type="button" onClick={() => fileRef.current.click()} disabled={uploading}
-            className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-[#D4AF37]/30 rounded-xl py-4 text-[#D4AF37] text-xs font-black uppercase hover:border-[#D4AF37] hover:bg-[#D4AF37]/5 transition-all">
+            className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-cyan-500/30 rounded-xl py-4 text-cyan-400 text-xs font-black uppercase hover:border-cyan-400 hover:bg-cyan-500/5 transition-all">
             <Upload size={16} />
             {uploading ? 'আপলোড হচ্ছে...' : 'ছবি বেছে নিন'}
           </button>
@@ -111,8 +111,8 @@ const IconPicker = ({ value, onChange, iconSet = GENERAL_ICONS }) => {
   return (
     <>
       <button type="button" onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 w-full hover:border-[#D4AF37]/50 transition-all">
-        <SafeIcon name={value || 'Star'} size={15} className="text-[#D4AF37] shrink-0" />
+        className="flex items-center gap-2 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 w-full hover:border-cyan-500/50 transition-all">
+        <SafeIcon name={value || 'Star'} size={15} className="text-cyan-400 shrink-0" />
         <span className="flex-1 text-left text-xs truncate">{value || 'Star'}</span>
         <Lucide.ChevronDown size={13} className="text-gray-500 shrink-0" />
       </button>
@@ -120,17 +120,17 @@ const IconPicker = ({ value, onChange, iconSet = GENERAL_ICONS }) => {
         <div className="fixed inset-0 z-[100] bg-black/60 flex items-end sm:items-center justify-center p-4" onClick={() => setOpen(false)}>
           <div className="bg-[#1a1a1a] border border-white/10 rounded-3xl p-4 w-full max-w-sm shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs text-[#D4AF37] uppercase font-black tracking-widest">Icon বেছে নিন</span>
+              <span className="text-xs text-cyan-400 uppercase font-black tracking-widest">Icon বেছে নিন</span>
               <button onClick={() => setOpen(false)} className="p-1.5 bg-white/10 text-white rounded-lg hover:bg-white/20"><X size={14} /></button>
             </div>
-            <div className="flex items-center gap-3 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-2xl px-4 py-3 mb-4">
-              <SafeIcon name={value || 'Star'} size={22} className="text-[#D4AF37]" />
+            <div className="flex items-center gap-3 bg-cyan-500/10 border border-cyan-500/20 rounded-2xl px-4 py-3 mb-4">
+              <SafeIcon name={value || 'Star'} size={22} className="text-cyan-400" />
               <span className="text-white font-bold text-sm">{value || 'Star'}</span>
             </div>
             <div className="grid grid-cols-5 gap-2 max-h-64 overflow-y-auto">
               {iconSet.map(icon => (
                 <button key={icon} type="button" onClick={() => { onChange(icon); setOpen(false); }}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all gap-1.5 ${value === icon ? 'bg-[#D4AF37] border-2 border-[#D4AF37]' : 'bg-white/5 border border-white/10 hover:bg-white/10'}`}>
+                  className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all gap-1.5 ${value === icon ? 'bg-cyan-500 border-2 border-cyan-500' : 'bg-white/5 border border-white/10 hover:bg-white/10'}`}>
                   <SafeIcon name={icon} size={22} className={value === icon ? 'text-black' : 'text-gray-300'} />
                   <span className={`text-[9px] truncate w-full text-center font-bold ${value === icon ? 'text-black' : 'text-gray-500'}`}>{icon}</span>
                 </button>
@@ -145,13 +145,13 @@ const IconPicker = ({ value, onChange, iconSet = GENERAL_ICONS }) => {
 
 const InputField = ({ label, value, onChange, textarea = false, placeholder = '' }) => (
   <div className="flex flex-col gap-1">
-    <label className="text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">{label}</label>
+    <label className="text-[10px] uppercase font-black tracking-widest text-cyan-400">{label}</label>
     {textarea ? (
       <textarea value={value || ''} onChange={onChange} rows={3} placeholder={placeholder}
-        className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-[#D4AF37] resize-none" />
+        className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-cyan-400 resize-none" />
     ) : (
       <input type="text" value={value || ''} onChange={onChange} placeholder={placeholder}
-        className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-[#D4AF37]" />
+        className="bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-cyan-400" />
     )}
   </div>
 );
@@ -163,14 +163,14 @@ const ServiceListEditor = ({ label, items = [], onChange, iconSet = GENERAL_ICON
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <label className="text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">{label}</label>
-        <button onClick={add} className="flex items-center gap-1 text-[9px] uppercase font-black text-[#D4AF37] border border-[#D4AF37]/30 px-3 py-1.5 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all"><Plus size={10} /> Add</button>
+        <label className="text-[10px] uppercase font-black tracking-widest text-cyan-400">{label}</label>
+        <button onClick={add} className="flex items-center gap-1 text-[9px] uppercase font-black text-cyan-400 border border-cyan-500/30 px-3 py-1.5 rounded-full hover:bg-cyan-500 hover:text-black transition-all"><Plus size={10} /> Add</button>
       </div>
       {items.length === 0 && <p className="text-gray-600 text-[10px] text-center py-3 border border-dashed border-white/10 rounded-xl uppercase">ADD বাটনে click করুন</p>}
       {items.map((item, i) => (
         <div key={i} className="flex gap-2 items-center">
           <input type="text" placeholder="নাম লিখুন" value={item.name || ''} onChange={e => update(i, 'name', e.target.value)}
-            className="flex-1 min-w-0 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-[#D4AF37]" />
+            className="flex-1 min-w-0 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-cyan-400" />
           <div className="w-28 shrink-0"><IconPicker value={item.icon} onChange={v => update(i, 'icon', v)} iconSet={iconSet} /></div>
           <button onClick={() => remove(i)} className="p-2 bg-red-500/10 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all shrink-0"><Trash2 size={13} /></button>
         </div>
@@ -186,15 +186,15 @@ const FeatureListEditor = ({ label, items = [], onChange, iconSet = GENERAL_ICON
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <label className="text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">{label}</label>
-        <button onClick={add} className="flex items-center gap-1 text-[9px] uppercase font-black text-[#D4AF37] border border-[#D4AF37]/30 px-3 py-1.5 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all"><Plus size={10} /> Add</button>
+        <label className="text-[10px] uppercase font-black tracking-widest text-cyan-400">{label}</label>
+        <button onClick={add} className="flex items-center gap-1 text-[9px] uppercase font-black text-cyan-400 border border-cyan-500/30 px-3 py-1.5 rounded-full hover:bg-cyan-500 hover:text-black transition-all"><Plus size={10} /> Add</button>
       </div>
       {items.length === 0 && <p className="text-gray-600 text-[10px] text-center py-3 border border-dashed border-white/10 rounded-xl uppercase">ADD বাটনে click করুন</p>}
       {items.map((item, i) => (
         <div key={i} className="flex gap-2 items-center">
           <div className="w-28 shrink-0"><IconPicker value={item.icon} onChange={v => update(i, 'icon', v)} iconSet={iconSet} /></div>
           <input type="text" placeholder="Text লিখুন" value={item.text || ''} onChange={e => update(i, 'text', e.target.value)}
-            className="flex-1 min-w-0 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-[#D4AF37]" />
+            className="flex-1 min-w-0 bg-black/50 border border-white/10 text-white text-sm rounded-xl px-3 py-2 outline-none focus:border-cyan-400" />
           <button onClick={() => remove(i)} className="p-2 bg-red-500/10 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all shrink-0"><Trash2 size={13} /></button>
         </div>
       ))}
@@ -275,7 +275,7 @@ const AboutEditor = ({ data, set }) => (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
       {[1,2,3].map(n => (
         <div key={n} className="bg-white/5 p-4 rounded-2xl flex flex-col gap-2">
-          <p className="text-[10px] text-[#D4AF37] font-black uppercase">Stat {n}</p>
+          <p className="text-[10px] text-cyan-400 font-black uppercase">Stat {n}</p>
           <InputField label="Label" value={data[`aboutStat${n}Label`]} onChange={e => set({ ...data, [`aboutStat${n}Label`]: e.target.value })} placeholder="যেমন: Specialists" />
           <InputField label="Value" value={data[`aboutStat${n}Value`]} onChange={e => set({ ...data, [`aboutStat${n}Value`]: e.target.value })} placeholder="যেমন: 10+" />
         </div>
@@ -315,8 +315,8 @@ const BeforeAfterEditor = ({ data, set }) => {
       </div>
 
       <div className="flex items-center justify-between">
-        <label className="text-[10px] uppercase font-black tracking-widest text-[#D4AF37]">Sliders ({sliders.length})</label>
-        <button onClick={addSlider} className="flex items-center gap-1 text-[9px] uppercase font-black text-[#D4AF37] border border-[#D4AF37]/30 px-3 py-1.5 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all">
+        <label className="text-[10px] uppercase font-black tracking-widest text-cyan-400">Sliders ({sliders.length})</label>
+        <button onClick={addSlider} className="flex items-center gap-1 text-[9px] uppercase font-black text-cyan-400 border border-cyan-500/30 px-3 py-1.5 rounded-full hover:bg-cyan-500 hover:text-black transition-all">
           <Plus size={10} /> Slider যোগ করুন
         </button>
       </div>
@@ -328,7 +328,7 @@ const BeforeAfterEditor = ({ data, set }) => {
       {sliders.map((slider, i) => (
         <div key={i} className="bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-[#D4AF37] text-xs font-black uppercase">Case #{slider.caseNo || i+1}</span>
+            <span className="text-cyan-400 text-xs font-black uppercase">Case #{slider.caseNo || i+1}</span>
             <button onClick={() => removeSlider(i)} className="p-1.5 bg-red-500/10 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition-all"><Trash2 size={13} /></button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -400,7 +400,7 @@ const ManageSiteContent = ({ lang }) => {
         {sections.map(s => (
           <button key={s.key} onClick={() => setActiveSection(s.key)}
             className={`px-3 sm:px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest transition-all whitespace-nowrap shrink-0 ${
-              activeSection === s.key ? 'bg-[#D4AF37] text-black' : 'bg-white/5 text-gray-400 hover:text-[#D4AF37] border border-white/10'
+              activeSection === s.key ? 'bg-cyan-500 text-black' : 'bg-white/5 text-gray-400 hover:text-cyan-400 border border-white/10'
             }`}>
             {s.label}
           </button>
@@ -409,12 +409,12 @@ const ManageSiteContent = ({ lang }) => {
 
       <div className="bg-[#111111] rounded-[24px] sm:rounded-[28px] border border-white/5 p-4 sm:p-6 md:p-8">
         <div className="flex items-center justify-between mb-6 gap-2">
-          <h3 className="text-[#D4AF37] font-black uppercase tracking-widest text-xs sm:text-sm italic truncate">
+          <h3 className="text-cyan-400 font-black uppercase tracking-widest text-xs sm:text-sm italic truncate">
             {sections.find(s => s.key === activeSection)?.label}
           </h3>
           <button onClick={handleSave} disabled={saving}
             className={`flex items-center gap-1.5 px-3 sm:px-5 py-2 rounded-full text-[10px] font-black uppercase transition-all shrink-0 ${
-              saved ? 'bg-green-500 text-white' : saving ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-[#D4AF37] text-black hover:bg-white'
+              saved ? 'bg-green-500 text-white' : saving ? 'bg-gray-600 text-gray-300 cursor-not-allowed' : 'bg-cyan-500 text-black hover:bg-white'
             }`}>
             <Save size={12} />
             <span>{saving ? 'সেভ...' : saved ? '✓ সেভ!' : 'সেভ করুন'}</span>
