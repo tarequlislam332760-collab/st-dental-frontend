@@ -18,6 +18,7 @@ import BeforeAfterSlider from './components/BeforeAfterSlider.jsx';
 import AdminPanel from './admin/AdminPanel';
 import Login from './admin/Login';
 import ProtectedRoute from './admin/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
 
 // ── Brand colors (logo-matched)
 // Primary: #0891B2 (cyan-600)  Secondary: #0F172A (slate-900)  Accent: #06B6D4 (cyan-400)
@@ -128,6 +129,7 @@ const AppContent = () => {
 
   return (
     <div className="min-h-screen bg-[#0a1628] text-white font-sans overflow-x-hidden">
+<ScrollToTop />
 
       {/* ── NAVBAR ── */}
       {!isAdmin && (

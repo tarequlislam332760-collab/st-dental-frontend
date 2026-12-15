@@ -66,7 +66,7 @@ const Home = ({ lang }) => {
   return (
     <div className="overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative pt-32 lg:pt-0 lg:min-h-screen flex items-center bg-[#0B1220] overflow-hidden">
+      <section className="relative pt-32 min-h-screen pt-28 pb-16 lg:pt-32 flex items-center bg-[#0B1220] overflow-hidden">
         <motion.div
           className="absolute -top-20 -left-20 w-96 h-96 bg-[#0891B2] rounded-full blur-[140px] opacity-20"
           animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
@@ -82,7 +82,7 @@ const Home = ({ lang }) => {
             <span className="text-[#22D3EE] font-black tracking-[5px] text-xs uppercase mb-6 block border-l-4 border-[#0891B2] pl-4">
               {current.sub}
             </span>
-            <h2 className="text-4xl lg:text-7xl font-black mb-8 leading-[1.1] tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black mb-6 leading-[1.25] tracking-tight text-white">
               {current.title}
             </h2>
             <p className="text-gray-400 text-lg mb-10 max-w-lg leading-relaxed">
@@ -116,7 +116,7 @@ const Home = ({ lang }) => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.6 }}
-              className="rounded-[60px] md:rounded-[100px] overflow-hidden shadow-2xl aspect-square border-[12px] border-[#0F1E2E] z-10 relative"
+              className="rounded-[60px] md:rounded-[100px] overflow-hidden shadow-2xl w-full h-[min(70vh,620px)] border-[12px] border-[#0F1E2E] z-10 relative"
             >
               <img src={current.img} className="w-full h-full object-cover" alt="Clinic Care" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0891B2]/20 to-transparent"></div>

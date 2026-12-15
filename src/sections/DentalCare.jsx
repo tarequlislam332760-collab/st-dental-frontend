@@ -61,7 +61,7 @@ const DentalCare = ({ lang }) => {
   return (
     <section className="pt-40 pb-20 px-6 max-w-7xl mx-auto overflow-hidden bg-white">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative group">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="relative group">
           <img src={d.dentalImage} className="rounded-[60px] shadow-2xl border-[10px] border-gray-50 relative z-10 transition-transform duration-500 group-hover:scale-105 aspect-[4/3] object-cover" alt="Dental" />
           <div className="absolute -top-6 -right-6 bg-[#0F172A] text-[#22D3EE] p-5 rounded-3xl z-20 shadow-xl border border-[#0891B2]/30 hidden md:block">
             <SafeIcon name="Activity" size={30} />
@@ -79,7 +79,7 @@ const DentalCare = ({ lang }) => {
           </h1>
           <p className="text-gray-600 text-lg leading-relaxed mb-10 max-w-xl italic font-serif">{desc}</p>
 
-          <motion.ul variants={container} initial="hidden" whileInView="show" viewport={{ once: true }} className="space-y-6">
+          <motion.ul variants={container} initial="hidden" animate="show" className="space-y-6">
             {features.map((f, i) => (
               <motion.li variants={item} key={i} whileHover={{ x: 8 }} className="flex items-center gap-5 group">
                 <div className="w-14 h-14 rounded-2xl bg-[#0F172A] flex items-center justify-center border border-[#0891B2]/30 group-hover:bg-gradient-to-br group-hover:from-[#0891B2] group-hover:to-[#06B6D4] transition-all duration-300 shadow-lg">
