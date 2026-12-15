@@ -62,7 +62,7 @@ const DentalCare = ({ lang }) => {
     <section className="pt-40 pb-20 px-6 max-w-7xl mx-auto overflow-hidden bg-white">
       <div className="grid lg:grid-cols-2 gap-16 items-center">
         <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative group">
-          <img src={d.dentalImage} className="rounded-[60px] shadow-2xl border-[10px] border-gray-50 relative z-10 transition-transform duration-500 group-hover:scale-105 aspect-[4/5] object-cover" alt="Dental" />
+          <img src={d.dentalImage} className="rounded-[60px] shadow-2xl border-[10px] border-gray-50 relative z-10 transition-transform duration-500 group-hover:scale-105 aspect-[4/3] object-cover" alt="Dental" />
           <div className="absolute -top-6 -right-6 bg-[#0F172A] text-[#22D3EE] p-5 rounded-3xl z-20 shadow-xl border border-[#0891B2]/30 hidden md:block">
             <SafeIcon name="Activity" size={30} />
             <p className="text-[10px] font-black mt-2 uppercase">Modern Clinic</p>

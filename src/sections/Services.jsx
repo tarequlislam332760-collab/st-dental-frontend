@@ -247,7 +247,7 @@ const Service = ({ lang = 'bn' }) => {
               </div>
 
               <div className="mx-6 mb-6 rounded-2xl overflow-hidden">
-                <img src={d.servicesImage1} alt="Dental" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={d.servicesImage1} alt="Dental" className="w-full aspect-video object-cover hover:scale-105 transition-transform duration-700" />
               </div>
             </div>
           </Reveal>
@@ -272,7 +272,7 @@ const Service = ({ lang = 'bn' }) => {
               </div>
 
               <div className="mx-6 mb-6 rounded-2xl overflow-hidden">
-                <img src={d.servicesImage2} alt="Skin" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-700" />
+                <img src={d.servicesImage2} alt="Skin" className="w-full aspect-video object-cover hover:scale-105 transition-transform duration-700" />
               </div>
             </div>
           </Reveal>

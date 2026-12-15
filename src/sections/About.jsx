@@ -72,7 +72,7 @@ const About = ({ lang }) => {
 
           <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
             <div className="rounded-[60px] overflow-hidden border-[10px] border-gray-100 shadow-2xl relative z-10">
-              <img src={d.aboutImage} alt="About" className="w-full h-[550px] object-cover" />
+              <img src={d.aboutImage} alt="About" className="w-full aspect-video object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0891B2]/15 to-transparent"></div>
             </div>
             <div className="absolute -bottom-6 -right-6 w-64 h-64 bg-[#0891B2]/10 rounded-[40px] -z-0"></div>
