@@ -62,7 +62,7 @@ const SkinCare = ({ lang }) => {
             <div className="grid grid-cols-2 gap-6">
               {features.map((f, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#D4AF37]/10 rounded-full flex items-center justify-center text-[#D4AF37]">
+                  <div className="w-10 h-10 bg-[#0891B2]/10 rounded-full flex items-center justify-center text-[#0891B2]">
                     <SafeIcon name={f.icon} />
                   </div>
                   <span className="font-bold text-sm text-gray-700">{f.text}</span>
@@ -74,7 +74,7 @@ const SkinCare = ({ lang }) => {
           <div className="relative">
             <img src={d.skinImage} className="rounded-[60px] shadow-2xl border-[15px] border-white" alt="Skin Care" />
             <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-[40px] shadow-2xl hidden md:block border border-gray-50">
-              <p className="text-[#D4AF37] font-black text-4xl leading-none">100%</p>
+              <p className="text-[#0891B2] font-black text-4xl leading-none">100%</p>
               <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Satisfaction</p>
             </div>
           </div>
