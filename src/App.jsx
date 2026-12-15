@@ -91,7 +91,8 @@ const AppContent = () => {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll);
-    document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    &
+    document.documentElement.lang = lang;
     return () => window.removeEventListener('scroll', onScroll);
   }, [lang]);
 

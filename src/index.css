@@ -12,3 +12,7 @@ body {
   scroll-behavior: smooth;
   
 }
+/* বাংলা লেখায় letter-spacing থাকলে যুক্তাক্ষর ভেঙে যায়, তাই বন্ধ */
+html[lang="bn"] [class*="tracking-"] {
+  letter-spacing: normal !important;
+}
