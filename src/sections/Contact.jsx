@@ -5,21 +5,27 @@ import axios from 'axios';
 import { toWaNumber, getMapHref } from '../utils/contactHelpers';
 
 const API_CONTENT = 'https://st-dental-backend.vercel.app/api/site-content/contactinfo';
-const API_SUBMIT  = 'https://st-dental-backend.vercel.app/api/contact';
+const API_SUBMIT = 'https://st-dental-backend.vercel.app/api/contact';
 
 const Contact = ({ lang }) => {
-  const [info, setInfo] = useState({ phone: '01616484616', address: 'Moulvibazar, Sylhet', whatsapp: '', mapLink: '' });
+  const isBn = lang === 'bn';
+  const [info, setInfo] = useState({
+    phone: '01616484616', address: 'Moulvibazar, Sylhet', whatsapp: '', mapLink: '', email: '', workTime: '',
+  });
   const [formData, setFormData] = useState({ name: '', email: '', subject: 'General Inquiry', message: '' });
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     axios.get(API_CONTENT).then(res => {
       const r = res.data;
       setInfo({
-        phone:    r.phone    || '01616484616',
-        address:  r.address  || 'Moulvibazar, Sylhet',
+        phone: r.phone || '01616484616',
+        address: r.address || 'Moulvibazar, Sylhet',
         whatsapp: r.whatsapp || '',
-        mapLink:  r.mapLink  || '',
+        mapLink: r.mapLink || '',
+        email: r.email || '',
+        workTime: r.workTime || '',
       });
     }).catch(() => {});
   }, []);
@@ -29,101 +35,128 @@ const Contact = ({ lang }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setSent(false);
     try {
       const res = await axios.post(API_SUBMIT, formData);
       if (res.data.success) {
-        alert(lang === 'bn' ? "ধন্যবাদ! আপনার বার্তা সফলভাবে পাঠানো হয়েছে।" : "Thank you! Your message has been sent successfully.");
+        setSent(true);
         setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
       }
     } catch {
-      alert(lang === 'bn' ? "দুঃখিত, পুনরায় চেষ্টা করুন।" : "Sorry, please try again.");
+      alert(isBn ? 'দুঃখিত, পুনরায় চেষ্টা করুন।' : 'Sorry, please try again.');
     } finally {
       setLoading(false);
     }
   };
 
+  const inputCls = 'w-full p-4 rounded-2xl bg-black/40 text-white placeholder:text-white/30 border border-white/10 focus:border-[#0891B2] outline-none transition-all';
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(info.address)}&output=embed`;
+
+  const rows = [
+    { icon: 'Phone', label: isBn ? 'ফোন' : 'Phone', value: info.phone, href: `tel:${info.phone}` },
+    info.whatsapp && { icon: 'MessageCircle', label: 'WhatsApp', value: info.whatsapp, href: `https://wa.me/${toWaNumber(info.whatsapp)}` },
+    info.email && { icon: 'Mail', label: isBn ? 'ইমেইল' : 'Email', value: info.email, href: `mailto:${info.email}` },
+    { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', value: info.address, href: getMapHref(info) },
+  ].filter(Boolean);
+
   return (
-    <div className="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen font-sans">
-      <div className="bg-[#0F1E2E] rounded-[50px] p-8 lg:p-16 text-white grid md:grid-cols-2 gap-12 items-center shadow-[0_20px_60px_rgba(0,0,0,0.4)] border border-[#0891B2]/20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-72 h-72 bg-[#0891B2]/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#06B6D4]/5 rounded-full blur-3xl -ml-32 -mb-32"></div>
+    <section className="min-h-screen bg-[#0B1220] pt-28 pb-20 px-4">
+      <div className="max-w-6xl mx-auto">
 
-        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative z-10">
-          <span className="text-[#22D3EE] font-black tracking-[4px] uppercase text-xs mb-4 block border-l-4 border-[#0891B2] pl-4">
-            {lang === 'bn' ? 'যোগাযোগ' : 'Contact'}
-          </span>
-          <h2 className="text-4xl lg:text-6xl font-black mb-6 leading-tight uppercase tracking-tighter">
-            {lang === 'bn' ? 'আমাদের সাথে' : 'Get In Touch'} <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#22D3EE]">{lang === 'bn' ? 'কথা বলুন' : 'With Us'}</span>
-          </h2>
-          <p className="text-gray-400 mb-10 text-lg leading-relaxed">
-            {lang === 'bn' ? 'যেকোনো প্রয়োজনে আমাদের কল করুন অথবা সরাসরি ক্লিনিকে চলে আসুন।' : 'For any inquiries, feel free to call us or visit our clinic directly.'}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-14">
+          <p className="text-[10px] text-[#22D3EE] uppercase tracking-[5px] font-black mb-3">
+            {isBn ? 'যোগাযোগ' : 'Contact'}
           </p>
+          <h2 className="text-4xl lg:text-6xl font-black text-white uppercase tracking-tight">
+            {isBn ? 'আমাদের সাথে ' : 'Get In '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#22D3EE]">
+              {isBn ? 'কথা বলুন' : 'Touch'}
+            </span>
+          </h2>
+          <p className="text-white/50 mt-4 max-w-xl mx-auto">
+            {isBn
+              ? 'দাঁত বা ত্বকের যেকোনো সমস্যায় আজই যোগাযোগ করুন। সিরিয়াল বুকিং দিতে কল করুন।'
+              : 'Contact us today for any dental or skin concern. Call to book your appointment.'}
+          </p>
+        </motion.div>
 
-          <div className="space-y-8">
-            <motion.a whileHover={{ x: 6 }} href={`tel:${info.phone}`} className="flex items-center gap-6 group">
-              <div className="w-14 h-14 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#0891B2] group-hover:text-white transition-all duration-300">
-                <Lucide.Phone size={24} />
-              </div>
-              <div>
-                <p className="text-xs uppercase font-bold text-[#22D3EE] tracking-widest">Call Us</p>
-                <p className="text-xl font-bold tracking-tight">{info.phone}</p>
-              </div>
-            </motion.a>
+        <div className="grid lg:grid-cols-2 gap-8">
 
-            <motion.a whileHover={{ x: 6 }} href={getMapHref(info)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-6 group">
-              <div className="w-14 h-14 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#0891B2] group-hover:text-white transition-all duration-300">
-                <Lucide.MapPin size={24} />
-              </div>
-              <div>
-                <p className="text-xs uppercase font-bold text-[#22D3EE] tracking-widest">Location</p>
-                <p className="text-xl font-bold tracking-tight">{info.address}</p>
-              </div>
-            </motion.a>
+          {/* বার্তা পাঠানোর ফর্ম + ম্যাপ */}
+          <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            className="space-y-6">
+            <div className="bg-[#0F1E2E] rounded-[32px] p-6 md:p-8 border border-[#0891B2]/20 border-t-4 border-t-[#0891B2]">
+              <h3 className="text-2xl font-black text-white mb-6">{isBn ? 'বার্তা পাঠান' : 'Send us a Message'}</h3>
 
-            {info.whatsapp && (
-              <motion.a whileHover={{ x: 6 }} href={`https://wa.me/${toWaNumber(info.whatsapp)}`} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
-                <div className="w-14 h-14 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300">
-                  <Lucide.MessageSquare size={24} />
+              {sent && (
+                <div className="mb-4 flex items-center gap-2 rounded-2xl border border-green-500/30 bg-green-500/10 p-3 text-sm text-green-300">
+                  <Lucide.CheckCircle2 size={16} />
+                  {isBn ? 'ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে।' : 'Thank you! Your message has been sent.'}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input name="name" required value={formData.name} onChange={handleChange} className={inputCls}
+                    placeholder={isBn ? 'আপনার নাম' : 'Name'} />
+                  <input name="email" type="email" required value={formData.email} onChange={handleChange} className={inputCls}
+                    placeholder={isBn ? 'ইমেইল' : 'Email'} />
+                </div>
+                <textarea name="message" required rows={4} value={formData.message} onChange={handleChange}
+                  className={`${inputCls} resize-none`} placeholder={isBn ? 'আপনার বার্তা লিখুন...' : 'Message'} />
+                <button type="submit" disabled={loading}
+                  className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-gradient-to-r from-[#0891B2] to-[#06B6D4] text-white font-black uppercase tracking-widest hover:opacity-90 transition-all active:scale-95 ${loading ? 'opacity-60' : ''}`}>
+                  {loading ? (isBn ? 'পাঠানো হচ্ছে...' : 'Sending...') : (isBn ? 'পাঠান' : 'Submit')}
+                  {!loading && <Lucide.Send size={18} />}
+                </button>
+              </form>
+            </div>
+
+            <div className="rounded-[32px] overflow-hidden border border-[#0891B2]/20 h-72">
+              <iframe title="map" src={mapSrc} className="w-full h-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </div>
+          </motion.div>
+
+          {/* যোগাযোগের তথ্য */}
+          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            className="bg-[#0F1E2E] rounded-[32px] p-6 md:p-8 border border-[#0891B2]/20 space-y-6 h-fit">
+            {rows.map((r, i) => {
+              const Icon = Lucide[r.icon] || Lucide.HelpCircle;
+              return (
+                <a key={i} href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
+                  className="flex items-center gap-5 group">
+                  <div className="w-14 h-14 shrink-0 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#0891B2] group-hover:text-white transition-all">
+                    <Icon size={24} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase font-bold text-[#22D3EE] tracking-widest">{r.label}</p>
+                    <p className="text-lg font-bold text-white break-words">{r.value}</p>
+                  </div>
+                </a>
+              );
+            })}
+
+            {info.workTime && (
+              <div className="flex items-start gap-5">
+                <div className="w-14 h-14 shrink-0 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE]">
+                  <Lucide.Clock size={24} />
                 </div>
                 <div>
-                  <p className="text-xs uppercase font-bold text-[#22D3EE] tracking-widest">WhatsApp</p>
-                  <p className="text-xl font-bold tracking-tight">{info.whatsapp}</p>
+                  <p className="text-[10px] uppercase font-bold text-[#22D3EE] tracking-widest">{isBn ? 'সময়সূচী' : 'Work Time'}</p>
+                  <p className="text-lg font-bold text-white whitespace-pre-line">{info.workTime}</p>
                 </div>
-              </motion.a>
+              </div>
             )}
-          </div>
-        </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="bg-white rounded-[40px] p-8 lg:p-10 text-gray-900 shadow-2xl relative z-10 border-t-8 border-[#0891B2]">
-          <form className="space-y-5" onSubmit={handleSubmit}>
-            <div>
-              <label className="text-xs uppercase font-black tracking-widest text-gray-400 mb-2 block ml-2">Name</label>
-              <input type="text" name="name" required value={formData.name} onChange={handleChange}
-                placeholder={lang === 'bn' ? "আপনার নাম" : "Your Name"}
-                className="w-full p-4 bg-gray-50 rounded-2xl border-2 border-transparent focus:border-[#0891B2] focus:bg-white focus:outline-none transition-all" />
-            </div>
-            <div>
-              <label className="text-xs uppercase font-black tracking-widest text-gray-400 mb-2 block ml-2">Email Address</label>
-              <input type="email" name="email" required value={formData.email} onChange={handleChange}
-                placeholder="example@mail.com"
-                className="w-full p-4 bg-gray-50 rounded-2xl border-2 border-transparent focus:border-[#0891B2] focus:bg-white focus:outline-none transition-all" />
-            </div>
-            <div>
-              <label className="text-xs uppercase font-black tracking-widest text-gray-400 mb-2 block ml-2">Message</label>
-              <textarea name="message" required value={formData.message} onChange={handleChange}
-                placeholder={lang === 'bn' ? "আপনার বার্তা লিখুন..." : "How can we help?"}
-                rows="4" className="w-full p-4 bg-gray-50 rounded-2xl border-2 border-transparent focus:border-[#0891B2] focus:bg-white focus:outline-none transition-all resize-none"></textarea>
-            </div>
-            <button type="submit" disabled={loading}
-              className={`w-full bg-[#0F1E2E] text-[#22D3EE] py-5 rounded-2xl font-black uppercase tracking-[3px] hover:bg-gradient-to-r hover:from-[#0891B2] hover:to-[#06B6D4] hover:text-white shadow-lg transition-all duration-500 transform active:scale-95 flex items-center justify-center gap-2 ${loading ? 'opacity-50' : ''}`}>
-              {loading ? (lang === 'bn' ? 'পাঠানো হচ্ছে...' : 'Sending...') : (lang === 'bn' ? 'বার্তা পাঠান' : 'Send Message')}
-              {!loading && <Lucide.Send size={18} />}
-            </button>
-          </form>
-        </motion.div>
+            <a href="/appointment"
+              className="flex items-center justify-center gap-2 w-full py-4 rounded-2xl bg-[#25D366] text-white font-black uppercase tracking-widest hover:bg-[#1ebe5b] transition-all">
+              <Lucide.CalendarCheck size={18} />
+              {isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Book Appointment'}
+            </a>
+          </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

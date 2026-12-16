@@ -1,151 +1,190 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import * as Lucide from 'lucide-react';
+import { toWaNumber } from '../utils/contactHelpers';
+
+const API = 'https://st-dental-backend.vercel.app/api';
+const FALLBACK_PHONE = '01616484616';
+
+const emptyForm = {
+  name: '', phone: '', email: '', department: '', service: '', date: '', time: '', note: '',
+};
 
 const Appointment = ({ lang }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    department: 'Select Department',
-    date: '',
-    time: ''
-  });
-
+  const isBn = lang === 'bn';
+  const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // 'saved' | 'failed'
+  const [contact, setContact] = useState({ whatsapp: '', phone: '' });
+  const [services, setServices] = useState({ dental: [], skin: [] });
+
+  useEffect(() => {
+    axios.get(`${API}/site-content/contactinfo`)
+      .then(res => setContact({ whatsapp: res.data.whatsapp || '', phone: res.data.phone || '' }))
+      .catch(() => {});
+    axios.get(`${API}/site-content/services`)
+      .then(res => {
+        const r = res.data;
+        const pick = (bn, en) => (isBn ? bn : en) || [];
+        setServices({
+          dental: pick(r.dentalServicesBn, r.dentalServicesEn).map(s => s.name).filter(Boolean),
+          skin: pick(r.skinServicesBn, r.skinServicesEn).map(s => s.name).filter(Boolean),
+        });
+      })
+      .catch(() => {});
+  }, [isBn]);
+
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value, ...(key === 'department' ? { service: '' } : {}) });
+
+  const serviceOptions =
+    form.department === 'Dental Care' ? services.dental :
+    form.department === 'Laser Skin Care' ? services.skin : [];
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  const buildMessage = () => {
+    const L = isBn
+      ? { title: 'নতুন অ্যাপয়েন্টমেন্ট', name: 'নাম', phone: 'ফোন', email: 'ইমেইল', dept: 'বিভাগ', service: 'সেবা', date: 'তারিখ', time: 'সময়', note: 'অতিরিক্ত তথ্য' }
+      : { title: 'New Appointment', name: 'Name', phone: 'Phone', email: 'Email', dept: 'Department', service: 'Service', date: 'Date', time: 'Time', note: 'Note' };
+    return [
+      `*${L.title}*`,
+      `${L.name}: ${form.name}`,
+      `${L.phone}: ${form.phone}`,
+      form.email && `${L.email}: ${form.email}`,
+      `${L.dept}: ${form.department}`,
+      form.service && `${L.service}: ${form.service}`,
+      `${L.date}: ${form.date}`,
+      `${L.time}: ${form.time}`,
+      form.note && `${L.note}: ${form.note}`,
+    ].filter(Boolean).join('\n');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (formData.department === 'Select Department' || !formData.time) {
-      alert(lang === 'bn' ? 'দয়া করে বিভাগ এবং সময় নির্বাচন করুন' : 'Please select department and time slot');
+    if (!form.department) {
+      alert(isBn ? 'দয়া করে বিভাগ নির্বাচন করুন' : 'Please select a department');
       return;
     }
-
     setLoading(true);
+    setStatus(null);
+
+    // ব্রাউজারের popup-block এড়াতে ক্লিকের সাথে সাথেই উইন্ডো খুলে রাখা হচ্ছে
+    const waWindow = window.open('', '_blank');
+    const waUrl = `https://wa.me/${toWaNumber(contact.whatsapp || contact.phone || FALLBACK_PHONE)}?text=${encodeURIComponent(buildMessage())}`;
 
     try {
-      const dataToSubmit = {
-        name: formData.name,
-        phone: formData.phone,
-        service: formData.department,
-        appointmentDate: formData.date,
-        timeSlot: formData.time
-      };
-
-      const res = await axios.post('https://st-dental-backend.vercel.app/api/appointments', dataToSubmit, {
-        headers: { 'Content-Type': 'application/json' }
-      });
-
-      if (res.data.success) {
-        alert(lang === 'bn' ? 'আপনার সিরিয়াল সফলভাবে নিশ্চিত করা হয়েছে!' : 'Appointment confirmed successfully!');
-        setFormData({ name: '', phone: '', department: 'Select Department', date: '', time: '' });
-      }
-    } catch (error) {
-      console.error('Submission Error Details:', error.response?.data);
-      const errorMsg = error.response?.data?.message || (lang === 'bn' ? 'দুঃখিত, কোনো সমস্যা হয়েছে।' : 'Sorry, something went wrong.');
-      alert(errorMsg);
+      // অ্যাডমিন প্যানেলে সেভ হবে
+      await axios.post(`${API}/appointments`, {
+        name: form.name,
+        phone: form.phone,
+        service: form.department,
+        appointmentDate: form.date,
+        timeSlot: form.time,
+      }, { headers: { 'Content-Type': 'application/json' } });
+      setStatus('saved');
+      setForm(emptyForm);
+    } catch (err) {
+      console.error('Appointment save error:', err.response?.data || err.message);
+      setStatus('failed');
     } finally {
+      // সেভ হোক বা না হোক, WhatsApp এ মেসেজ যাবে
+      if (waWindow) waWindow.location.href = waUrl;
+      else window.location.href = waUrl;
       setLoading(false);
     }
   };
 
+  const inputCls = 'w-full p-4 rounded-2xl bg-black/40 text-white placeholder:text-white/30 border border-white/10 focus:border-[#0891B2] focus:shadow-[0_0_15px_rgba(8,145,178,0.25)] outline-none transition-all';
+  const labelCls = 'text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1';
+
   return (
-    <section className="relative pt-24 md:pt-40 pb-16 px-4 overflow-hidden bg-[#0B1220]">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#0891B2] opacity-[0.08] blur-[130px] pointer-events-none animate-pulse"></div>
-      <div className="absolute top-0 left-0 w-72 h-72 bg-[#06B6D4] opacity-[0.05] blur-[100px] pointer-events-none"></div>
+    <section className="relative pt-28 md:pt-36 pb-20 px-4 overflow-hidden bg-[#0B1220] min-h-screen">
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[420px] h-[420px] bg-[#0891B2] opacity-[0.08] blur-[130px] pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto relative z-10">
-        <div className="bg-[#0F1E2E] p-6 md:p-12 rounded-[35px] md:rounded-[60px] shadow-2xl border border-[#0891B2]/20 backdrop-blur-sm transition-all duration-500 hover:border-[#0891B2]/40 hover:shadow-[0_0_60px_rgba(8,145,178,0.15)]">
+      <div className="max-w-xl mx-auto relative z-10">
+        <div className="bg-[#0F1E2E] p-6 md:p-10 rounded-[32px] border border-[#0891B2]/20 border-t-4 border-t-[#0891B2] shadow-2xl">
 
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic tracking-tighter">
-              {lang === 'bn' ? (
-                <>অ্যাপয়েন্টমেন্ট <span className="text-[#22D3EE]">নিন</span></>
-              ) : (
-                <>Premium <span className="text-[#22D3EE]">Booking</span></>
-              )}
+          <div className="text-center mb-8">
+            <h2 className="flex items-center justify-center gap-2 text-2xl md:text-3xl font-black text-white">
+              <Lucide.CalendarCheck className="text-[#22D3EE]" size={28} />
+              {isBn ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Make an Appointment'}
             </h2>
-            <p className="text-[10px] md:text-xs text-gray-400 uppercase tracking-[4px] mt-3">
-              {lang === 'bn' ? 'লেজার ডেন্টাল এবং স্কিন কেয়ার' : 'Laser Dental & Skin Care'}
+            <p className="text-xs text-white/50 mt-3 leading-relaxed">
+              {isBn
+                ? 'ফর্ম পূরণ করে পাঠালে আপনার সিরিয়াল আমাদের কাছে সেভ হবে এবং WhatsApp এ মেসেজ যাবে।'
+                : 'Submit the form and your request is saved with us and sent to us on WhatsApp.'}
             </p>
-            <div className="w-16 h-[2px] bg-gradient-to-r from-transparent via-[#0891B2] to-transparent mx-auto mt-4"></div>
           </div>
 
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+          {status === 'saved' && (
+            <div className="mb-5 flex items-start gap-2 rounded-2xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300">
+              <Lucide.CheckCircle2 size={18} className="mt-0.5 shrink-0" />
+              {isBn ? 'আপনার অ্যাপয়েন্টমেন্ট সেভ হয়েছে। WhatsApp এ মেসেজটি পাঠিয়ে দিন।' : 'Your appointment is saved. Please send the message on WhatsApp.'}
+            </div>
+          )}
+          {status === 'failed' && (
+            <div className="mb-5 flex items-start gap-2 rounded-2xl border border-yellow-500/30 bg-yellow-500/10 p-4 text-sm text-yellow-300">
+              <Lucide.AlertTriangle size={18} className="mt-0.5 shrink-0" />
+              {isBn ? 'সেভ করা যায়নি, তবে WhatsApp এ মেসেজ পাঠিয়ে দিলেই আমরা পেয়ে যাব।' : 'Could not save online, but sending the WhatsApp message will reach us.'}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="flex flex-col gap-2">
+              <label className={labelCls}>{isBn ? 'আপনার নাম' : 'Full Name'}</label>
+              <input required className={inputCls} value={form.name} onChange={set('name')} placeholder={isBn ? 'নাম লিখুন' : 'Your name'} />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'ফোন নম্বর' : 'Phone'}</label>
+                <input required type="tel" className={inputCls} value={form.phone} onChange={set('phone')} placeholder="01XXX-XXXXXX" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'ইমেইল (ঐচ্ছিক)' : 'Email (optional)'}</label>
+                <input type="email" className={inputCls} value={form.email} onChange={set('email')} placeholder="example@mail.com" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'বিভাগ' : 'Department'}</label>
+                <select required className={`${inputCls} appearance-none`} value={form.department} onChange={set('department')}>
+                  <option value="" disabled>{isBn ? 'বিভাগ নির্বাচন করুন' : 'Select Department'}</option>
+                  <option value="Dental Care">{isBn ? 'ডেন্টাল কেয়ার' : 'Dental Care'}</option>
+                  <option value="Laser Skin Care">{isBn ? 'লেজার স্কিন কেয়ার' : 'Laser Skin Care'}</option>
+                  <option value="Maxillofacial Surgery">{isBn ? 'ম্যাক্সিলোফেসিয়াল সার্জারি' : 'Maxillofacial Surgery'}</option>
+                </select>
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'সেবা (ঐচ্ছিক)' : 'Service (optional)'}</label>
+                <select className={`${inputCls} appearance-none`} value={form.service} onChange={set('service')} disabled={!serviceOptions.length}>
+                  <option value="">{isBn ? 'সেবা বেছে নিন' : 'Select Service'}</option>
+                  {serviceOptions.map((s, i) => <option key={i} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'তারিখ' : 'Preferred Date'}</label>
+                <input required type="date" min={today} className={inputCls} value={form.date} onChange={set('date')} />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label className={labelCls}>{isBn ? 'সময়' : 'Preferred Time'}</label>
+                <input required type="time" className={inputCls} value={form.time} onChange={set('time')} />
+              </div>
+            </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1">Full Name</label>
-              <input
-                type="text"
-                required
-                name="name"
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                placeholder="John Doe"
-                className="w-full p-4 md:p-5 rounded-2xl bg-black/40 text-white border border-white/5 focus:border-[#0891B2] focus:shadow-[0_0_15px_rgba(8,145,178,0.25)] outline-none transition-all"
-              />
+              <label className={labelCls}>{isBn ? 'অতিরিক্ত তথ্য' : 'Additional Queries'}</label>
+              <textarea rows={3} className={`${inputCls} resize-none`} value={form.note} onChange={set('note')} placeholder={isBn ? 'আপনার সমস্যা বা প্রশ্ন লিখুন...' : 'Describe your concern...'} />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <label className="text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1">Phone Number</label>
-              <input
-                type="tel"
-                required
-                name="phone"
-                value={formData.phone}
-                onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                placeholder="+880 1XXX-XXXXXX"
-                className="w-full p-4 md:p-5 rounded-2xl bg-black/40 text-white border border-white/5 focus:border-[#0891B2] focus:shadow-[0_0_15px_rgba(8,145,178,0.25)] outline-none transition-all"
-              />
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1">Select Department</label>
-              <select
-                value={formData.department}
-                required
-                onChange={(e) => setFormData({...formData, department: e.target.value})}
-                className="w-full p-4 md:p-5 rounded-2xl bg-black/40 text-gray-300 border border-white/5 focus:border-[#0891B2] outline-none transition-all appearance-none"
-              >
-                <option value="Select Department" disabled>{lang === 'bn' ? 'বিভাগ নির্বাচন করুন' : 'Select Department'}</option>
-                <option value="Dental Care">Dental Care (Teeth)</option>
-                <option value="Laser Skin Care">Laser Skin Care (Face)</option>
-                <option value="Maxillofacial Surgery">Maxillofacial Surgery</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1">Preferred Date</label>
-              <input
-                type="date"
-                required
-                value={formData.date}
-                onChange={(e) => setFormData({...formData, date: e.target.value})}
-                className="w-full p-4 md:p-5 rounded-2xl bg-black/40 text-gray-300 border border-white/5 focus:border-[#0891B2] outline-none transition-all"
-              />
-            </div>
-
-            <div className="md:col-span-2 flex flex-col gap-2">
-              <label className="text-[9px] uppercase tracking-[2px] text-[#22D3EE] font-bold ml-1">
-                {lang === 'bn' ? 'পছন্দমতো সময় নির্বাচন করুন' : 'Select Your Preferred Time'}
-              </label>
-              <input
-                type="time"
-                required
-                value={formData.time}
-                onChange={(e) => setFormData({...formData, time: e.target.value})}
-                className="w-full p-4 md:p-5 rounded-2xl bg-black/40 text-gray-300 border border-white/5 focus:border-[#0891B2] outline-none transition-all cursor-pointer"
-              />
-              <p className="text-[8px] text-gray-500 uppercase tracking-widest mt-1 ml-1">
-                * Please select a time during hospital hours (e.g., 10:00 AM - 08:00 PM)
-              </p>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full md:col-span-2 bg-gradient-to-r from-[#0891B2] to-[#06B6D4] text-white py-5 rounded-[20px] font-black uppercase shadow-[0_10px_40px_rgba(8,145,178,0.3)] hover:shadow-[0_10px_50px_rgba(8,145,178,0.5)] hover:scale-[1.02] transition-all duration-300 transform active:scale-95 mt-4 tracking-widest ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
-            >
-              {loading ? (lang === 'bn' ? 'অপেক্ষা করুন...' : 'Processing...') : (lang === 'bn' ? 'সিরিয়াল নিশ্চিত করুন' : 'Confirm Appointment')}
+            <button type="submit" disabled={loading}
+              className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-[#25D366] text-white font-black uppercase tracking-widest hover:bg-[#1ebe5b] transition-all active:scale-95 shadow-lg shadow-green-500/20 ${loading ? 'opacity-60 cursor-not-allowed' : ''}`}>
+              <Lucide.MessageCircle size={20} />
+              {loading ? (isBn ? 'অপেক্ষা করুন...' : 'Processing...') : (isBn ? 'WhatsApp এ পাঠান' : 'Send on WhatsApp')}
             </button>
           </form>
         </div>
