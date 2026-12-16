@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import * as Lucide from 'lucide-react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
+import { toWaNumber, getMapHref } from '../utils/contactHelpers';
 
 const API_CONTENT = 'https://st-dental-backend.vercel.app/api/site-content/contactinfo';
 const API_SUBMIT  = 'https://st-dental-backend.vercel.app/api/contact';
@@ -70,7 +71,7 @@ const Contact = ({ lang }) => {
               </div>
             </motion.a>
 
-            <motion.div whileHover={{ x: 6 }} className="flex items-center gap-6 group">
+            <motion.a whileHover={{ x: 6 }} href={getMapHref(info)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-6 group">
               <div className="w-14 h-14 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#0891B2] group-hover:text-white transition-all duration-300">
                 <Lucide.MapPin size={24} />
               </div>
@@ -78,10 +79,10 @@ const Contact = ({ lang }) => {
                 <p className="text-xs uppercase font-bold text-[#22D3EE] tracking-widest">Location</p>
                 <p className="text-xl font-bold tracking-tight">{info.address}</p>
               </div>
-            </motion.div>
+            </motion.a>
 
             {info.whatsapp && (
-              <motion.a whileHover={{ x: 6 }} href={`https://wa.me/${info.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
+              <motion.a whileHover={{ x: 6 }} href={`https://wa.me/${toWaNumber(info.whatsapp)}`} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
                 <div className="w-14 h-14 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#25D366] group-hover:text-white transition-all duration-300">
                   <Lucide.MessageSquare size={24} />
                 </div>
