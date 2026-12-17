@@ -64,8 +64,9 @@ const languages = [
   { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
 ];
 
+const ToothLogo = ({ size = 40 }) => <img src="/logo.png" alt="S.T Laser Dental and Skin Care" className="object-contain rounded-full" style={{ width: size + 8, height: size + 8 }} />;
 // SVG tooth logo — matches clinic brand
-const ToothLogo = ({ size = 40 }) => (
+const ToothLogoOld = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="40" cy="40" r="38" fill="#0891B2" stroke="#06B6D4" strokeWidth="2"/>
     <path d="M25 22c-4 0-8 4-8 10 0 4 1 8 3 10l4 18h4l3-12 3 12h4l4-18c2-2 3-6 3-10 0-6-4-10-8-10-2 0-4 1-5 3-1-2-3-3-7-3z" fill="white" opacity="0.95"/>
