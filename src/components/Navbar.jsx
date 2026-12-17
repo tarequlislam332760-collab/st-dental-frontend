@@ -94,9 +94,7 @@ const Navbar = ({ scrolled, setLang }) => {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group outline-none flex-shrink-0">
-            <div className="w-9 h-9 md:w-12 md:h-12 bg-gradient-to-br from-[#0891B2] to-[#06B6D4] rounded-full flex items-center justify-center text-white font-black text-base md:text-xl shadow-md transition-transform group-hover:rotate-[360deg] duration-1000">
-              ST
-            </div>
+            <img src="/logo.png" alt="S.T Laser Dental and Skin Care" className="w-10 h-10 md:w-14 md:h-14 object-contain transition-transform duration-500 group-hover:scale-105" />
             <div className="flex flex-col border-l-2 border-gray-100 pl-2 sm:pl-3">
               <span className="font-black text-base md:text-2xl tracking-tighter text-[#0F172A] uppercase leading-none">
                 S.T <span className="text-[#0891B2]">LASER</span>
@@ -211,7 +209,7 @@ const Navbar = ({ scrolled, setLang }) => {
         {/* Sidebar Header */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100 bg-white sticky top-0 z-10 flex-shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 bg-gradient-to-br from-[#0891B2] to-[#06B6D4] rounded-full flex items-center justify-center text-white font-black text-sm">ST</div>
+            <img src="/logo.png" alt="S.T Laser Dental and Skin Care" className="w-10 h-10 object-contain" />
             <span className="font-black text-base text-[#0F172A] uppercase">S.T <span className="text-[#0891B2]">LASER</span></span>
           </div>
           <button onClick={closeSidebar} className="p-2 hover:text-[#0891B2] transition-colors">
