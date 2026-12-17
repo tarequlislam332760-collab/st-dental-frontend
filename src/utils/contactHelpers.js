@@ -1,4 +1,4 @@
-export const CLINIC_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=24.3726866,91.7540209';
+export const CLINIC_MAP_URL = 'https://www.google.com/maps/place/S.T.+Laser+Dental+and+Skin+Care./@24.3726866,91.7540209,17z';
 export const CLINIC_EMBED_URL = 'https://maps.google.com/maps?q=24.3726866,91.7540209&z=15&hl=bn&output=embed';
 
 export const toWaNumber = (raw = '') => {
