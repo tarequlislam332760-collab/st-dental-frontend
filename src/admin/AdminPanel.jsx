@@ -112,9 +112,7 @@ const AdminPanel = ({ lang: initialLang = 'bn' }) => {
         {/* Logo */}
         <div className="mb-10 px-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
-              <span className="text-cyan-400 font-black text-xs">ST</span>
-            </div>
+            <img src="/logo.png" alt="S.T Laser Dental and Skin Care" className="w-10 h-10 object-contain rounded-full" />
             <div>
               <h1 className="text-sm font-black tracking-tight text-white uppercase">
                 S.T <span className="text-cyan-400">Laser</span>
