@@ -1,3 +1,4 @@
+import { CLINIC_EMBED_URL, CLINIC_MAP_URL } from '../utils/contactHelpers';
 import React, { useState, useEffect } from 'react';
 import * as Lucide from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -50,7 +51,7 @@ const Contact = ({ lang }) => {
   };
 
   const inputCls = 'w-full p-4 rounded-2xl bg-black/40 text-white placeholder:text-white/30 border border-white/10 focus:border-[#0891B2] outline-none transition-all';
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(info.address)}&output=embed`;
+  const mapSrc = CLINIC_EMBED_URL;
 
   const rows = [
     { icon: 'Phone', label: isBn ? 'ফোন' : 'Phone', value: info.phone, href: `tel:${info.phone}` },
