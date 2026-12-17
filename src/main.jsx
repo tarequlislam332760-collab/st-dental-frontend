@@ -1,3 +1,4 @@
+import './utils/pickerOpen';
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './utils/authAxios' // admin token স্বয়ংক্রিয়ভাবে API কলে যুক্ত করে
