@@ -16,3 +16,9 @@ body {
 html[lang="bn"] [class*="tracking-"] {
   letter-spacing: normal !important;
 }
+
+html:not([lang="bn"]) [class*="tracking-widest"],
+html:not([lang="bn"]) [class*="tracking-wider"],
+html:not([lang="bn"]) [class*="tracking-["] {
+  letter-spacing: 0.04em !important;
+}
