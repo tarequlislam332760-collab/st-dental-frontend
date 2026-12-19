@@ -80,6 +80,9 @@ const Appointment = ({ lang }) => {
         service: form.department,
         appointmentDate: form.date,
         timeSlot: form.time,
+        email: form.email,
+        serviceDetail: form.service,
+        notes: form.note,
       }, { headers: { 'Content-Type': 'application/json' } });
       setStatus('saved');
       setForm(emptyForm);
