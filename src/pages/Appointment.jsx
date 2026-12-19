@@ -61,6 +61,12 @@ const Appointment = ({ lang }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    let phoneDigits = String(form.phone || "").replace(/\D/g, "");
+    if (phoneDigits.startsWith("880")) phoneDigits = "0" + phoneDigits.slice(3);
+    if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
+      alert(isBn ? "সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)" : "Enter a valid mobile number (01XXXXXXXXX)");
+      return;
+    }
     if (!form.department) {
       alert(isBn ? 'দয়া করে বিভাগ নির্বাচন করুন' : 'Please select a department');
       return;
