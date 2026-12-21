@@ -1,4 +1,4 @@
-import { CLINIC_EMBED_URL, CLINIC_MAP_URL } from '../utils/contactHelpers';
+import { CLINIC_EMBED_URL, CLINIC_MAP_URL, FACEBOOK_URL } from '../utils/contactHelpers';
 import React, { useState, useEffect } from 'react';
 import * as Lucide from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -7,6 +7,8 @@ import { toWaNumber, getMapHref } from '../utils/contactHelpers';
 
 const API_CONTENT = 'https://st-dental-backend.vercel.app/api/site-content/contactinfo';
 const API_SUBMIT = 'https://st-dental-backend.vercel.app/api/contact';
+
+const FacebookIcon = ({ size = 24 }) => (<svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>);
 
 const Contact = ({ lang }) => {
   const isBn = lang === 'bn';
@@ -58,6 +60,7 @@ const Contact = ({ lang }) => {
     info.whatsapp && { icon: 'MessageCircle', label: 'WhatsApp', value: info.whatsapp, href: `https://wa.me/${toWaNumber(info.whatsapp)}` },
     info.email && { icon: 'Mail', label: isBn ? 'ইমেইল' : 'Email', value: info.email, href: `mailto:${info.email}` },
     { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', value: info.address, href: CLINIC_MAP_URL },
+    { icon: 'Facebook', label: 'Facebook', value: isBn ? 'আমাদের ফেসবুক পেজ' : 'Our Facebook Page', href: FACEBOOK_URL },
   ].filter(Boolean);
 
   return (
@@ -122,7 +125,7 @@ const Contact = ({ lang }) => {
           <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
             className="bg-[#0F1E2E] rounded-[32px] p-6 md:p-8 border border-[#0891B2]/20 space-y-6 h-fit">
             {rows.map((r, i) => {
-              const Icon = Lucide[r.icon] || Lucide.HelpCircle;
+              const Icon = r.icon === 'Facebook' ? FacebookIcon : (Lucide[r.icon] || Lucide.HelpCircle);
               return (
                 <a key={i} href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
                   className="flex items-center gap-5 group">
