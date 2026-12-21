@@ -22,3 +22,41 @@ html:not([lang="bn"]) [class*="tracking-wider"],
 html:not([lang="bn"]) [class*="tracking-["] {
   letter-spacing: 0.04em !important;
 }
+
+/* ===== S.T Motion layer ===== */
+html { scroll-behavior: smooth; }
+::selection { background: #0891B2; color: #fff; }
+* { scrollbar-width: thin; scrollbar-color: #0891B2 #0a1628; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#0891B2, #22D3EE); border-radius: 8px; }
+
+@keyframes st-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes st-ripple { to { transform: scale(1); opacity: 0; } }
+
+.st-ripple {
+  position: fixed; pointer-events: none; border-radius: 9999px; z-index: 9999;
+  background: radial-gradient(circle, rgba(34,211,238,.5), rgba(8,145,178,0) 70%);
+  transform: scale(0); animation: st-ripple .7s ease-out forwards;
+}
+.st-page { animation: st-fade-up .5s ease both; }
+
+button:not(:disabled):active { transform: scale(.96); }
+
+tbody tr { animation: st-fade-up .45s ease both; }
+tbody tr:nth-child(1) { animation-delay: 40ms; }
+tbody tr:nth-child(2) { animation-delay: 80ms; }
+tbody tr:nth-child(3) { animation-delay: 120ms; }
+tbody tr:nth-child(4) { animation-delay: 160ms; }
+tbody tr:nth-child(5) { animation-delay: 200ms; }
+tbody tr:nth-child(6) { animation-delay: 240ms; }
+tbody tr:nth-child(7) { animation-delay: 280ms; }
+tbody tr:nth-child(8) { animation-delay: 320ms; }
+tbody tr:nth-child(9) { animation-delay: 360ms; }
+tbody tr:nth-child(10) { animation-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .st-page, tbody tr { animation: none; }
+  .st-ripple { display: none; }
+}

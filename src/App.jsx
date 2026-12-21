@@ -1,3 +1,4 @@
+import ClickRipple from './components/ClickRipple';
 import { CLINIC_MAP_URL, FACEBOOK_URL } from './utils/contactHelpers';
 import React, { useState, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
@@ -340,6 +341,7 @@ const AppContent = () => {
         <Route path="/st-admin-secure/*" element={<ProtectedRoute><AdminPanel lang={lang} /></ProtectedRoute>} />
       </Routes>
 
+      <ClickRipple />
       {/* ── FOOTER ── */}
       {!isAdmin && (
         <footer className="bg-[#060e1e] border-t border-cyan-500/10 pt-20 pb-8 px-6">
