@@ -57,7 +57,7 @@ const Contact = ({ lang }) => {
     { icon: 'Phone', label: isBn ? 'ফোন' : 'Phone', value: info.phone, href: `tel:${info.phone}` },
     info.whatsapp && { icon: 'MessageCircle', label: 'WhatsApp', value: info.whatsapp, href: `https://wa.me/${toWaNumber(info.whatsapp)}` },
     info.email && { icon: 'Mail', label: isBn ? 'ইমেইল' : 'Email', value: info.email, href: `mailto:${info.email}` },
-    { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', value: info.address, href: getMapHref(info) },
+    { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', value: info.address, href: CLINIC_MAP_URL },
   ].filter(Boolean);
 
   return (

@@ -13,3 +13,4 @@ export const getMapHref = (info = {}) => {
   const link = (info.mapLink || '').trim();
   return /^https?:\/\//i.test(link) ? link : CLINIC_MAP_URL;
 };
+export const FACEBOOK_URL = 'https://www.facebook.com/share/1JovCNtHBY/';
