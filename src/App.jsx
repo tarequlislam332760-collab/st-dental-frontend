@@ -392,12 +392,18 @@ const AppContent = () => {
                     </div>
                     <span className="text-white/40 text-sm group-hover:text-white transition-colors">WhatsApp</span>
                   </a>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                  <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-all">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" className="text-blue-400"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+                    </div>
+                    <span className="text-white/40 text-sm group-hover:text-white transition-colors">Facebook</span>
+                  </a>
+                  <a href={CLINIC_MAP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
+                    <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 transition-all">
                       <Lucide.MapPin size={14} className="text-cyan-400" />
                     </div>
-                    <span className="text-white/40 text-sm">Moulvibazar, Sylhet</span>
-                  </div>
+                    <span className="text-white/40 text-sm group-hover:text-white transition-colors">{lang === 'bn' ? 'ঢাকা-সিলেট রোড, বেড়ির পার, মৌলভীবাজার' : 'Dhaka-Sylhet Road, Beyer Par, Moulvibazar'}</span>
+                  </a>
                 </div>
               </div>
             </div>
