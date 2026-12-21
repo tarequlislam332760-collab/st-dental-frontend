@@ -164,9 +164,8 @@ const ManageBlogs = ({ lang }) => {
               <select value={blogData.category} onChange={e => setBlogData({ ...blogData, category: e.target.value })}
                 className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white">
                 <option value="Dental Care">Dental Care</option>
-                <option value="Skin Care">Skin Care</option>
-                <option value="Surgery">Surgery</option>
-                <option value="Wellness">Wellness</option>
+                <option value="Skin Care">Laser Skin Care</option>
+                <option value="Surgery">Maxillofacial Surgery</option>
               </select>
             </div>
           </div>

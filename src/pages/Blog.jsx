@@ -2,9 +2,13 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Search, ChevronRight, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+
+const catLabel = (c) => ({ "DENTAL CARE": "Dental Care", "SKIN CARE": "Laser Skin Care", "SURGERY": "Maxillofacial Surgery" }[String(c).toUpperCase()] || c);
 
 const Blog = ({ lang }) => {
   const [posts, setPosts] = useState([]);
+  const navigate = useNavigate();
   const [filter, setFilter] = useState('ALL');
   const [search, setSearch] = useState('');
 
@@ -22,24 +26,24 @@ const Blog = ({ lang }) => {
 
   const t = {
     bn: {
-      categories: ["সব পোস্ট", "ডেন্টাল কেয়ার", "স্কিন কেয়ার", "সার্জারি", "ওয়েলনেস"],
-      categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY", "WELLNESS"],
+      categories: ["সব পোস্ট", "ডেন্টাল কেয়ার", "লেজার স্কিন কেয়ার", "ম্যাক্সিলোফেসিয়াল সার্জারি"],
+      categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY"],
       search: "অনুসন্ধান করুন...",
       details: "বিস্তারিত",
       admin: "অ্যাডমিন",
       noPost: "কোনো পোস্ট পাওয়া যায়নি",
     },
     en: {
-      categories: ["ALL POSTS", "DENTAL CARE", "SKIN CARE", "SURGERY", "WELLNESS"],
-      categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY", "WELLNESS"],
+      categories: ["ALL POSTS", "DENTAL CARE", "LASER SKIN CARE", "MAXILLOFACIAL SURGERY"],
+      categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY"],
       search: "Search insights...",
       details: "Details",
       admin: "Admin",
       noPost: "No posts found",
     }
   }[lang] || {
-    categories: ["ALL POSTS", "DENTAL CARE", "SKIN CARE", "SURGERY", "WELLNESS"],
-    categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY", "WELLNESS"],
+    categories: ["ALL POSTS", "DENTAL CARE", "LASER SKIN CARE", "MAXILLOFACIAL SURGERY"],
+    categoryKeys: ["ALL", "DENTAL CARE", "SKIN CARE", "SURGERY"],
     search: "Search insights...",
     details: "Details",
     admin: "Admin",
@@ -132,7 +136,7 @@ const Blog = ({ lang }) => {
       {/* ব্লগ গ্রিড */}
       <div className="relative max-w-7xl mx-auto px-6 pb-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredPosts.length > 0 ? filteredPosts.map((post, i) => (
-          <motion.article
+          <motion.article onClick={() => navigate(`/blog/${post._id}`)}
             key={post._id}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -154,7 +158,7 @@ const Blog = ({ lang }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F1E2E] via-transparent to-transparent opacity-70" />
               {post.category && (
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0B1220]/70 backdrop-blur border border-[#22D3EE]/30 text-[#22D3EE] text-[9px] font-black uppercase tracking-widest">
-                  {post.category}
+                  {catLabel(post.category)}
                 </span>
               )}
             </div>
@@ -169,7 +173,7 @@ const Blog = ({ lang }) => {
               <h3 className="text-xl font-bold mb-3 leading-tight text-white group-hover:text-[#22D3EE] transition-colors">
                 {post.title}
               </h3>
-              <p className="text-white/50 text-sm mb-6 line-clamp-2">{post.description}</p>
+              <p className="text-white/50 text-sm mb-6 line-clamp-2">{post.content || post.description}</p>
 
               <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-5">
                 <div className="flex items-center gap-3">
