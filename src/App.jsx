@@ -325,6 +325,7 @@ const AppContent = () => {
 
       {!isAdmin && <WhatsAppWidget lang={lang} />}
 
+      <div key={location.pathname.split("/")[1] || "home"} className="st-page">
       <Routes>
         <Route path="/" element={<Home lang={lang} />} />
         <Route path="/blog" element={<Blog lang={lang} />} />
@@ -340,6 +341,7 @@ const AppContent = () => {
         <Route path="/st-admin-secure/login" element={<Login />} />
         <Route path="/st-admin-secure/*" element={<ProtectedRoute><AdminPanel lang={lang} /></ProtectedRoute>} />
       </Routes>
+      </div>
 
       <ClickRipple />
       {/* ── FOOTER ── */}
