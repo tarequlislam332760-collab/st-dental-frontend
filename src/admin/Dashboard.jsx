@@ -1,6 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Star, Users, Edit3, Save, X } from 'lucide-react';
 import axios from 'axios';
+import { motion } from 'framer-motion';
+
+const CountUp = ({ value = 0 }) => {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const target = Number(value) || 0;
+    const start = performance.now();
+    const duration = 1000;
+    let raf;
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{n.toLocaleString()}</>;
+};
 
 const Dashboard = ({ lang, onNavigate }) => {
   const [statsData, setStatsData] = useState({ totalAppointments: 0, newReviews: 0, totalPatients: 0 });
@@ -68,7 +87,7 @@ const Dashboard = ({ lang, onNavigate }) => {
           { key: "newReviews",        label: t.s2, val: statsData.newReviews,        icon: Star,     color: 'teal' },
           { key: "totalPatients",     label: t.s3, val: statsData.totalPatients,     icon: Users,    color: 'blue' },
         ].map((s, i) => (
-          <div key={i} className="bg-[#0a1628] p-6 rounded-[20px] border border-cyan-500/10 hover:border-cyan-500/20 transition-all">
+          <motion.div key={i} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: i * 0.1 }} whileHover={{ y: -6 }} className="bg-[#0a1628] p-6 rounded-[20px] border border-cyan-500/10 hover:border-cyan-500/40 hover:shadow-[0_15px_40px_-15px_rgba(8,145,178,0.5)] transition-[border-color,box-shadow] duration-300">
             <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-4">
               <s.icon className="text-cyan-400" size={18} />
             </div>
@@ -79,10 +98,10 @@ const Dashboard = ({ lang, onNavigate }) => {
                 className="bg-black/50 border border-cyan-500/30 text-cyan-400 text-2xl font-black w-full rounded-lg px-2 outline-none" />
             ) : (
               <h4 className="text-2xl md:text-4xl font-black text-white">
-                {loading ? "..." : s.val.toLocaleString()}
+                {loading ? "..." : <CountUp value={s.val} />}
               </h4>
             )}
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>
