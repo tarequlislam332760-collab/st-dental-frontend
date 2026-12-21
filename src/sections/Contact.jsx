@@ -8,7 +8,7 @@ import { toWaNumber, getMapHref } from '../utils/contactHelpers';
 const API_CONTENT = 'https://st-dental-backend.vercel.app/api/site-content/contactinfo';
 const API_SUBMIT = 'https://st-dental-backend.vercel.app/api/contact';
 
-const FacebookIcon = ({ size = 24 }) => (<svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>);
+const FacebookIcon = ({ size = 24, color }) => (<svg viewBox="0 0 24 24" width={size} height={size} fill={color || "currentColor"}><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>);
 
 const Contact = ({ lang }) => {
   const isBn = lang === 'bn';
@@ -57,10 +57,10 @@ const Contact = ({ lang }) => {
 
   const rows = [
     { icon: 'Phone', label: isBn ? 'ফোন' : 'Phone', value: info.phone, href: `tel:${info.phone}` },
-    info.whatsapp && { icon: 'MessageCircle', label: 'WhatsApp', value: info.whatsapp, href: `https://wa.me/${toWaNumber(info.whatsapp)}` },
+    info.whatsapp && { icon: 'MessageCircle', label: 'WhatsApp', color: '#25D366', value: info.whatsapp, href: `https://wa.me/${toWaNumber(info.whatsapp)}` },
     info.email && { icon: 'Mail', label: isBn ? 'ইমেইল' : 'Email', value: info.email, href: `mailto:${info.email}` },
-    { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', value: info.address, href: CLINIC_MAP_URL },
-    { icon: 'Facebook', label: 'Facebook', value: isBn ? 'আমাদের ফেসবুক পেজ' : 'Our Facebook Page', href: FACEBOOK_URL },
+    { icon: 'MapPin', label: isBn ? 'ঠিকানা' : 'Address', color: '#EA4335', value: info.address, href: CLINIC_MAP_URL },
+    { icon: 'Facebook', label: 'Facebook', color: '#1877F2', value: isBn ? 'আমাদের ফেসবুক পেজ' : 'Our Facebook Page', href: FACEBOOK_URL },
   ].filter(Boolean);
 
   return (
@@ -130,7 +130,7 @@ const Contact = ({ lang }) => {
                 <a key={i} href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
                   className="flex items-center gap-5 group">
                   <div className="w-14 h-14 shrink-0 bg-[#0891B2]/10 border border-[#0891B2]/30 rounded-2xl flex items-center justify-center text-[#22D3EE] group-hover:bg-[#0891B2] group-hover:text-white transition-all">
-                    <Icon size={24} />
+                    <Icon size={24} color={r.color} />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] uppercase font-bold text-[#22D3EE] tracking-widest">{r.label}</p>
