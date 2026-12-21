@@ -50,7 +50,7 @@ const Blog = ({ lang }) => {
     noPost: "No posts found",
   };
 
-  const filteredPosts = posts.filter(post => {
+  const filteredPosts = [...posts].sort((a, b) => new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt)).filter(post => {
     const matchesFilter = filter === 'ALL' || post.category?.toUpperCase() === filter;
     const matchesSearch = post.title?.toLowerCase().includes(search.toLowerCase());
     return matchesFilter && matchesSearch;
@@ -164,10 +164,10 @@ const Blog = ({ lang }) => {
             </div>
 
             <div className="flex flex-col flex-1 p-6">
-              {post.createdAt && (
+              {(post.publishedAt || post.createdAt) && (
                 <p className="flex items-center gap-1.5 text-[10px] text-white/40 uppercase tracking-widest mb-3">
                   <Calendar size={11} className="text-[#22D3EE]/70" />
-                  {new Date(post.createdAt).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  {new Date((post.publishedAt || post.createdAt)).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
               )}
               <h3 className="text-xl font-bold mb-3 leading-tight text-white group-hover:text-[#22D3EE] transition-colors">

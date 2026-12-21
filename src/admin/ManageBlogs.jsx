@@ -90,7 +90,7 @@ const ImageInputField = ({ value, onChange }) => {
 
 const ManageBlogs = ({ lang }) => {
   const [blogs, setBlogs] = useState([]);
-  const [blogData, setBlogData] = useState({ title: '', category: 'Dental Care', image: '', content: '' });
+  const [blogData, setBlogData] = useState({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -115,7 +115,7 @@ const ManageBlogs = ({ lang }) => {
         await axios.post(API_URL, blogData);
         alert(lang === 'bn' ? "ব্লগ সফলভাবে পাবলিশ হয়েছে!" : "Blog published successfully!");
       }
-      setBlogData({ title: '', category: 'Dental Care', image: '', content: '' });
+      setBlogData({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
       setIsEditing(false);
       fetchBlogs();
     } catch { alert("Action failed!"); }
@@ -132,7 +132,7 @@ const ManageBlogs = ({ lang }) => {
   const startEdit = (blog) => {
     setIsEditing(true);
     setEditId(blog._id);
-    setBlogData({ title: blog.title, category: blog.category, image: blog.image, content: blog.content });
+    setBlogData({ title: blog.title, category: blog.category, image: blog.image, content: blog.content, publishedAt: String(blog.publishedAt || blog.createdAt || "").slice(0, 10) });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -145,7 +145,7 @@ const ManageBlogs = ({ lang }) => {
             {isEditing ? (lang === 'bn' ? "ব্লগ এডিট করুন" : "Edit Blog") : (lang === 'bn' ? "নতুন ব্লগ আপলোড করুন" : "Upload New Blog")}
           </h3>
           {isEditing && (
-            <button onClick={() => { setIsEditing(false); setBlogData({ title: '', category: 'Dental Care', image: '', content: '' }); }}
+            <button onClick={() => { setIsEditing(false); setBlogData({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) }); }}
               className="text-red-500 flex items-center gap-2 text-xs font-bold uppercase">
               <X size={14} /> Cancel
             </button>
@@ -167,6 +167,14 @@ const ManageBlogs = ({ lang }) => {
                 <option value="Skin Care">Laser Skin Care</option>
                 <option value="Surgery">Maxillofacial Surgery</option>
               </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase font-bold text-gray-500">Publish Date</label>
+              <input type="date" value={blogData.publishedAt || ''} onChange={e => setBlogData({ ...blogData, publishedAt: e.target.value })}
+                className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white [color-scheme:dark]" />
             </div>
           </div>
 

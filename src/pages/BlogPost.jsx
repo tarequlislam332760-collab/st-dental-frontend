@@ -27,8 +27,8 @@ const BlogPost = ({ lang }) => {
   const related = post ? posts.filter((p) => p._id !== id && p.category === post.category).slice(0, 3) : [];
   const url = typeof window !== 'undefined' ? window.location.href : '';
   const body = post?.content || post?.body || post?.description || '';
-  const date = post?.createdAt
-    ? new Date(post.createdAt).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  const date = (post?.publishedAt || post?.createdAt)
+    ? new Date((post.publishedAt || post.createdAt)).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
 
   const copyLink = async () => {
