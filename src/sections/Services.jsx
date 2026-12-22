@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import * as Lucide from 'lucide-react';
@@ -104,7 +105,7 @@ const SessionModal = ({ serviceName, isBn, onClose }) => {
   }, [serviceName]);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[300] bg-black/70 flex items-center justify-center p-4" onClick={onClose}>
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
         className="bg-[#0f1f3d] border border-cyan-500/20 rounded-3xl p-6 w-full max-w-md shadow-2xl max-h-[80vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}>
@@ -289,11 +290,7 @@ const Service = ({ lang = 'bn' }) => {
       </div>
 
       {/* Session modal */}
-      <AnimatePresence>
-        {activeSession && (
-          <SessionModal serviceName={activeSession} isBn={isBn} onClose={() => setActiveSession(null)} />
-        )}
-      </AnimatePresence>
+      {activeSession && createPortal(<SessionModal serviceName={activeSession} isBn={isBn} onClose={() => setActiveSession(null)} />, document.body)}
     </div>
   );
 };
