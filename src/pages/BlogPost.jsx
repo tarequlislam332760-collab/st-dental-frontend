@@ -8,6 +8,8 @@ const API = 'https://st-dental-backend.vercel.app/api/blogs';
 
 const catLabel = (c) => ({ "DENTAL CARE": "Dental Care", "SKIN CARE": "Laser Skin Care", "SURGERY": "Maxillofacial Surgery" }[String(c).toUpperCase()] || c);
 
+const pick = (p, lang) => ({ title: lang === "en" && p.titleEn ? p.titleEn : p.title, content: lang === "en" && p.contentEn ? p.contentEn : p.content });
+
 const BlogPost = ({ lang }) => {
   const { id } = useParams();
   const isBn = lang === 'bn';
@@ -26,7 +28,7 @@ const BlogPost = ({ lang }) => {
   const post = posts.find((p) => p._id === id);
   const related = post ? posts.filter((p) => p._id !== id && p.category === post.category).slice(0, 3) : [];
   const url = typeof window !== 'undefined' ? window.location.href : '';
-  const body = post?.content || post?.body || post?.description || '';
+  const body = pick(post || {}, lang).content || post?.body || post?.description || '';
   const date = (post?.publishedAt || post?.createdAt)
     ? new Date((post.publishedAt || post.createdAt)).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
@@ -88,7 +90,7 @@ const BlogPost = ({ lang }) => {
               {catLabel(post.category)}
             </span>
           )}
-          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">{post.title}</h1>
+          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">{pick(post, lang).title}</h1>
 
           <div className="flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-widest text-white/50 mb-8">
             <span className="flex items-center gap-2"><User size={13} className="text-[#22D3EE]" /> {post.author || (isBn ? 'অ্যাডমিন' : 'Admin')}</span>
@@ -103,7 +105,7 @@ const BlogPost = ({ lang }) => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="rounded-3xl overflow-hidden border border-[#0891B2]/20 shadow-[0_20px_60px_-20px_rgba(8,145,178,0.5)] mb-10"
           >
-            <img src={post.image} alt={post.title} className="w-full aspect-video object-cover" />
+            <img src={post.image} alt={pick(post, lang).title} className="w-full aspect-video object-cover" />
           </motion.div>
         )}
 
@@ -119,7 +121,7 @@ const BlogPost = ({ lang }) => {
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
           <span className="text-[10px] uppercase tracking-widest text-white/40 mr-2">{isBn ? 'শেয়ার করুন' : 'Share'}</span>
           <a
-            href={`https://wa.me/?text=${encodeURIComponent(post.title + ' ' + url)}`}
+            href={`https://wa.me/?text=${encodeURIComponent(pick(post, lang).title + ' ' + url)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 text-green-400 text-xs font-bold hover:bg-green-500 hover:text-white transition-all"
@@ -158,9 +160,9 @@ const BlogPost = ({ lang }) => {
                   className="group rounded-2xl overflow-hidden bg-[#0F1E2E] border border-[#0891B2]/15 hover:border-[#22D3EE]/40 transition-colors"
                 >
                   {p.image && (
-                    <img src={p.image} alt={p.title} className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img src={p.image} alt={pick(p, lang).title} className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500" />
                   )}
-                  <p className="p-4 text-sm font-bold text-white group-hover:text-[#22D3EE] transition-colors line-clamp-2">{p.title}</p>
+                  <p className="p-4 text-sm font-bold text-white group-hover:text-[#22D3EE] transition-colors line-clamp-2">{pick(p, lang).title}</p>
                 </Link>
               ))}
             </div>

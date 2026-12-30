@@ -6,6 +6,8 @@ import { useNavigate } from 'react-router-dom';
 
 const catLabel = (c) => ({ "DENTAL CARE": "Dental Care", "SKIN CARE": "Laser Skin Care", "SURGERY": "Maxillofacial Surgery" }[String(c).toUpperCase()] || c);
 
+const pick = (p, lang) => ({ title: lang === "en" && p.titleEn ? p.titleEn : p.title, content: lang === "en" && p.contentEn ? p.contentEn : p.content });
+
 const Blog = ({ lang }) => {
   const [posts, setPosts] = useState([]);
   const navigate = useNavigate();
@@ -52,7 +54,7 @@ const Blog = ({ lang }) => {
 
   const filteredPosts = [...posts].sort((a, b) => new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt)).filter(post => {
     const matchesFilter = filter === 'ALL' || post.category?.toUpperCase() === filter;
-    const matchesSearch = post.title?.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = ((post.title || "") + " " + (post.titleEn || "")).toLowerCase().includes(search.toLowerCase());
     return matchesFilter && matchesSearch;
   });
 
@@ -149,7 +151,7 @@ const Blog = ({ lang }) => {
               {post.image ? (
                 <img
                   src={post.image}
-                  alt={post.title}
+                  alt={pick(post, lang).title}
                   className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-[900ms] ease-out"
                 />
               ) : (
@@ -171,9 +173,9 @@ const Blog = ({ lang }) => {
                 </p>
               )}
               <h3 className="text-xl font-bold mb-3 leading-tight text-white group-hover:text-[#22D3EE] transition-colors">
-                {post.title}
+                {pick(post, lang).title}
               </h3>
-              <p className="text-white/50 text-sm mb-6 line-clamp-2">{post.content || post.description}</p>
+              <p className="text-white/50 text-sm mb-6 line-clamp-2">{pick(post, lang).content || post.description}</p>
 
               <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-5">
                 <div className="flex items-center gap-3">

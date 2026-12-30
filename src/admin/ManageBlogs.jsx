@@ -90,7 +90,7 @@ const ImageInputField = ({ value, onChange }) => {
 
 const ManageBlogs = ({ lang }) => {
   const [blogs, setBlogs] = useState([]);
-  const [blogData, setBlogData] = useState({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
+  const [blogData, setBlogData] = useState({ title: '', category: 'Dental Care', image: '', content: '', titleEn: '', contentEn: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -115,7 +115,7 @@ const ManageBlogs = ({ lang }) => {
         await axios.post(API_URL, blogData);
         alert(lang === 'bn' ? "ব্লগ সফলভাবে পাবলিশ হয়েছে!" : "Blog published successfully!");
       }
-      setBlogData({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
+      setBlogData({ title: '', category: 'Dental Care', image: '', content: '', titleEn: '', contentEn: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) });
       setIsEditing(false);
       fetchBlogs();
     } catch { alert("Action failed!"); }
@@ -132,7 +132,7 @@ const ManageBlogs = ({ lang }) => {
   const startEdit = (blog) => {
     setIsEditing(true);
     setEditId(blog._id);
-    setBlogData({ title: blog.title, category: blog.category, image: blog.image, content: blog.content, publishedAt: String(blog.publishedAt || blog.createdAt || "").slice(0, 10) });
+    setBlogData({ title: blog.title, category: blog.category, image: blog.image, content: blog.content, titleEn: blog.titleEn || "", contentEn: blog.contentEn || "", publishedAt: String(blog.publishedAt || blog.createdAt || "").slice(0, 10) });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -145,7 +145,7 @@ const ManageBlogs = ({ lang }) => {
             {isEditing ? (lang === 'bn' ? "ব্লগ এডিট করুন" : "Edit Blog") : (lang === 'bn' ? "নতুন ব্লগ আপলোড করুন" : "Upload New Blog")}
           </h3>
           {isEditing && (
-            <button onClick={() => { setIsEditing(false); setBlogData({ title: '', category: 'Dental Care', image: '', content: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) }); }}
+            <button onClick={() => { setIsEditing(false); setBlogData({ title: '', category: 'Dental Care', image: '', content: '', titleEn: '', contentEn: '', publishedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) }); }}
               className="text-red-500 flex items-center gap-2 text-xs font-bold uppercase">
               <X size={14} /> Cancel
             </button>
@@ -155,12 +155,12 @@ const ManageBlogs = ({ lang }) => {
         <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Type size={12} /> Title</label>
+              <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Type size={12} /> {lang === 'bn' ? 'শিরোনাম (বাংলা)' : 'Title (Bangla)'}</label>
               <input required type="text" value={blogData.title} onChange={e => setBlogData({ ...blogData, title: e.target.value })}
                 className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="Blog Title..." />
             </div>
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Layout size={12} /> Category</label>
+              <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Layout size={12} /> {lang === 'bn' ? 'ক্যাটাগরি' : 'Category'}</label>
               <select value={blogData.category} onChange={e => setBlogData({ ...blogData, category: e.target.value })}
                 className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white">
                 <option value="Dental Care">Dental Care</option>
@@ -172,22 +172,34 @@ const ManageBlogs = ({ lang }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase font-bold text-gray-500">Publish Date</label>
+              <label className="text-[10px] uppercase font-bold text-gray-500">{lang === 'bn' ? 'প্রকাশের তারিখ' : 'Publish Date'}</label>
               <input type="date" value={blogData.publishedAt || ''} onChange={e => setBlogData({ ...blogData, publishedAt: e.target.value })}
                 className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white [color-scheme:dark]" />
             </div>
           </div>
 
+          <div className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><Type size={12} /> {lang === 'bn' ? 'শিরোনাম (English, ঐচ্ছিক)' : 'Title (English, optional)'}</label>
+            <input type="text" value={blogData.titleEn || ''} onChange={e => setBlogData({ ...blogData, titleEn: e.target.value })}
+              className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="English title..." />
+          </div>
+
           {/* Image Upload */}
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><ImageIcon size={12} /> Blog Image</label>
+            <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-2"><ImageIcon size={12} /> {lang === 'bn' ? 'ব্লগের ছবি' : 'Blog Image'}</label>
             <ImageInputField value={blogData.image} onChange={v => setBlogData({ ...blogData, image: v })} />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[10px] uppercase font-bold text-gray-500">Content Description</label>
+            <label className="text-[10px] uppercase font-bold text-gray-500">{lang === 'bn' ? 'লেখা (বাংলা)' : 'Content (Bangla)'}</label>
             <textarea required rows="5" value={blogData.content} onChange={e => setBlogData({ ...blogData, content: e.target.value })}
               className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="Write blog content here..."></textarea>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase font-bold text-gray-500">{lang === 'bn' ? 'লেখা (English, ঐচ্ছিক)' : 'Content (English, optional)'}</label>
+            <textarea rows="5" value={blogData.contentEn || ''} onChange={e => setBlogData({ ...blogData, contentEn: e.target.value })}
+              className="bg-black/50 border border-white/5 p-4 rounded-2xl outline-none focus:border-cyan-400 text-white" placeholder="Write English content here..." />
           </div>
 
           <button disabled={loading} type="submit"
