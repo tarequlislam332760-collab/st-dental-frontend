@@ -60,3 +60,19 @@ tbody tr:nth-child(10) { animation-delay: 400ms; }
   .st-page, tbody tr { animation: none; }
   .st-ripple { display: none; }
 }
+
+/* ===== Scroll reveal (দুই পাশ থেকে আসা) ===== */
+.st-page { overflow-x: clip; }
+.st-rv {
+  opacity: 0;
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.st-rv-left  { transform: translateX(-70px); }
+.st-rv-right { transform: translateX(70px); }
+.st-rv-up    { transform: translateY(40px); }
+.st-rv.st-in { opacity: 1; transform: none; }
+@media (max-width: 768px) {
+  .st-rv-left  { transform: translateX(-28px); }
+  .st-rv-right { transform: translateX(28px); }
+}

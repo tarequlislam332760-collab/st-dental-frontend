@@ -1,3 +1,4 @@
+import ScrollReveal from './components/ScrollReveal';
 import BlogPost from './pages/BlogPost';
 import ClickRipple from './components/ClickRipple';
 import { CLINIC_MAP_URL, FACEBOOK_URL } from './utils/contactHelpers';
@@ -346,6 +347,7 @@ const AppContent = () => {
       </div>
 
       <ClickRipple />
+      <ScrollReveal />
       {/* ── FOOTER ── */}
       {!isAdmin && (
         <footer className="bg-[#060e1e] border-t border-cyan-500/10 pt-20 pb-8 px-6">
