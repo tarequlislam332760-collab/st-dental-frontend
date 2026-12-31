@@ -68,7 +68,7 @@ const Testimonials = ({ lang = 'bn' }) => {
   };
 
   return (
-    <section className="py-24 bg-white overflow-hidden font-sans">
+    <section className="py-24 bg-[#0B1220] overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="text-center mb-20">
@@ -76,7 +76,7 @@ const Testimonials = ({ lang = 'bn' }) => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl lg:text-7xl font-black mb-4 text-[#0F172A] uppercase tracking-tighter"
+            className="text-5xl lg:text-7xl font-black mb-4 text-white uppercase tracking-tighter"
           >
             {t.title.split(' ')[0]} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#22D3EE]">{t.title.split(' ')[1]}</span>
           </motion.h2>
@@ -96,7 +96,7 @@ const Testimonials = ({ lang = 'bn' }) => {
                   viewport={{ once: true }}
                   whileHover={{ y: -10 }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="bg-white p-8 rounded-[40px] shadow-[0_20px_40px_rgba(0,0,0,0.05)] border border-gray-100 hover:border-[#0891B2]/30 relative group transition-colors"
+                  className="bg-[#0F1E2E] p-8 rounded-[40px] shadow-[0_20px_40px_rgba(8,145,178,0.15)] border border-[#0891B2]/20 hover:border-[#0891B2]/30 relative group transition-colors"
                 >
                   <Quote className="absolute top-6 right-8 text-[#0891B2]/10 group-hover:text-[#0891B2]/30 transition-colors" size={60} />
 
@@ -106,18 +106,18 @@ const Testimonials = ({ lang = 'bn' }) => {
                         key={index}
                         size={16}
                         fill={index < r.rating ? "#0891B2" : "none"}
-                        className={index < r.rating ? "text-[#0891B2]" : "text-gray-200"}
+                        className={index < r.rating ? "text-[#0891B2]" : "text-gray-600"}
                       />
                     ))}
                   </div>
 
-                  <p className="text-gray-700 italic mb-8 text-lg leading-relaxed relative z-10">"{r.text}"</p>
+                  <p className="text-gray-300 italic mb-8 text-lg leading-relaxed relative z-10">"{r.text}"</p>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-[#0F172A] rounded-2xl flex items-center justify-center font-black text-[#22D3EE] shadow-lg">
+                    <div className="w-12 h-12 bg-[#0F1E2E] rounded-2xl flex items-center justify-center font-black text-[#22D3EE] shadow-lg">
                       {r.name ? r.name.charAt(0) : "P"}
                     </div>
-                    <h4 className="font-black text-[#0F172A] uppercase tracking-tight">{r.name}</h4>
+                    <h4 className="font-black text-white uppercase tracking-tight">{r.name}</h4>
                   </div>
                 </motion.div>
               ))}
@@ -129,7 +129,7 @@ const Testimonials = ({ lang = 'bn' }) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-[#0F172A] rounded-[50px] p-8 lg:p-10 border border-[#0891B2]/30 shadow-2xl relative"
+            className="bg-[#0F1E2E] rounded-[50px] p-8 lg:p-10 border border-[#0891B2]/30 shadow-2xl relative"
           >
             <h3 className="text-[#22D3EE] text-2xl font-black mb-8 uppercase tracking-tighter">
               {t.writeTitle}
