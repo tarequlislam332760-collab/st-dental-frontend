@@ -49,20 +49,20 @@ const About = ({ lang }) => {
   ];
 
   return (
-    <div className="pt-32 pb-20 bg-white text-black overflow-hidden font-sans">
+    <div className="pt-32 pb-20 bg-[#0B1220] text-white overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
           <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <span className="text-[#0891B2] font-black tracking-[4px] uppercase text-xs mb-4 block border-l-4 border-[#0891B2] pl-4">
               {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us'}
             </span>
-            <h2 className="text-5xl lg:text-7xl font-black mb-6 leading-tight uppercase tracking-tighter text-[#0F172A]">
+            <h2 className="text-5xl lg:text-7xl font-black mb-6 leading-tight uppercase tracking-tighter text-white">
               S.T <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#22D3EE]">LASER</span>
             </h2>
             <h3 className="text-xl lg:text-2xl mb-8 text-[#0891B2] font-medium tracking-[2px] uppercase">
               Dental &amp; Skin Care
             </h3>
-            <p className="text-gray-600 leading-relaxed mb-10 text-lg">{desc}</p>
+            <p className="text-gray-300 leading-relaxed mb-10 text-lg">{desc}</p>
             <Link to="/appointment">
               <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-gradient-to-r from-[#0891B2] to-[#06B6D4] text-white px-12 py-4 rounded-full font-bold shadow-[0_10px_30px_rgba(8,145,178,0.3)] hover:shadow-[0_10px_40px_rgba(8,145,178,0.5)] transition-all">
                 {lang === 'bn' ? 'অ্যাপয়েন্টমেন্ট নিন' : 'Get Appointment'}
@@ -71,7 +71,7 @@ const About = ({ lang }) => {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative">
-            <div className="rounded-[60px] overflow-hidden border-[10px] border-gray-100 shadow-2xl relative z-10">
+            <div className="rounded-[60px] overflow-hidden border-[10px] border-[#0F1E2E] shadow-[0_0_60px_rgba(8,145,178,0.25)] relative z-10">
               <img src={d.aboutImage} alt="About" className="w-full aspect-video object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0891B2]/15 to-transparent"></div>
             </div>
@@ -89,12 +89,12 @@ const About = ({ lang }) => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               whileHover={{ y: -15 }}
-              className="p-10 bg-white border border-gray-100 rounded-[40px] shadow-xl text-center group transition-all hover:border-[#0891B2]/30 hover:shadow-[0_20px_50px_rgba(8,145,178,0.15)]"
+              className="p-10 bg-[#0F1E2E] border border-[#0891B2]/20 rounded-[40px] shadow-xl text-center group transition-all hover:border-[#0891B2]/30 hover:shadow-[0_20px_50px_rgba(8,145,178,0.15)]"
             >
               <div className="w-16 h-16 bg-[#0891B2]/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-gradient-to-br group-hover:from-[#0891B2] group-hover:to-[#06B6D4] transition-all">
                 <SafeIcon name={stat.icon} size={30} className="text-[#0891B2] group-hover:text-white transition-colors" />
               </div>
-              <p className="text-5xl font-black text-[#0F172A] mb-2 tracking-tighter group-hover:text-[#0891B2] transition-colors">{stat.value}</p>
+              <p className="text-5xl font-black text-white mb-2 tracking-tighter group-hover:text-[#0891B2] transition-colors">{stat.value}</p>
               <p className="text-sm font-bold uppercase text-gray-400 tracking-[3px]">{stat.label}</p>
             </motion.div>
           ))}
