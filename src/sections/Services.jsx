@@ -150,6 +150,14 @@ const SessionModal = ({ serviceName, isBn, onClose }) => {
 const Service = ({ lang = 'bn' }) => {
   const [d, setD] = useState(defaults);
   const [activeSession, setActiveSession] = useState(null); // serviceName currently viewed
+  const [nextSessions, setNextSessions] = useState({});
+  useEffect(() => {
+    axios.get(`${SESSIONS_API}/_all`).then(res => {
+      const map = {};
+      (res.data || []).forEach(x => { (map[x.serviceName] = map[x.serviceName] || []).push(x.date); });
+      setNextSessions(map);
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     axios.get(API).then(res => {
@@ -200,6 +208,12 @@ const Service = ({ lang = 'bn' }) => {
         </div>
         <span className="text-white/70 text-sm font-medium group-hover:text-white transition-colors leading-snug flex-1">
           {s.name}
+          {nextSessions[s.name] && (
+            <span className="block mt-1 text-[10px] font-bold text-cyan-300">
+              {isBn ? 'পরের সেশন: ' : 'Next session: '}
+              {nextSessions[s.name].slice(0, 2).map(dt => new Date(dt).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: '2-digit', month: 'short' })).join(' • ')}
+            </span>
+          )}
         </span>
         {findPage(s.name) && (
           <Link to={'/service/' + findPage(s.name)} className="text-[10px] font-bold text-white/50 hover:text-cyan-300 whitespace-nowrap shrink-0 transition-colors">
