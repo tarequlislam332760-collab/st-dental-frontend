@@ -12,6 +12,7 @@ import TransformSlider from '../components/TransformSlider';
 import Appointment from '../pages/Appointment';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 import Blog from '../pages/Blog';
+import ServiceLinks from "../sections/ServiceLinks";
 
 const API = 'https://st-dental-backend.vercel.app/api/site-content/hero';
 
@@ -134,6 +135,7 @@ const Home = ({ lang }) => {
         </div>
       </section>
 
+      <ServiceLinks lang={lang} />
       <Services lang={lang} />
       <TransformSlider lang={lang} />
       <DentalCare lang={lang} />
