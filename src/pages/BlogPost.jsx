@@ -29,6 +29,20 @@ const BlogPost = ({ lang }) => {
   const related = post ? posts.filter((p) => p._id !== id && p.category === post.category).slice(0, 3) : [];
   const url = typeof window !== 'undefined' ? window.location.href : '';
   const body = pick(post || {}, lang).content || post?.body || post?.description || '';
+  useEffect(() => {
+    if (!post) return;
+    const t = pick(post, lang).title || '';
+    const text = (body || '').replace(/\s+/g, ' ').trim();
+    const desc = text.length > 155 ? text.slice(0, 152) + '...' : text;
+    const prevTitle = document.title;
+    let m = document.querySelector('meta[name="description"]');
+    const created = !m;
+    if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
+    const prevDesc = m.content;
+    document.title = t + ' | S.T Laser Dental & Skin Care';
+    if (desc) m.content = desc;
+    return () => { document.title = prevTitle; if (created) m.remove(); else m.content = prevDesc; };
+  }, [post, lang, body]);
   const date = (post?.publishedAt || post?.createdAt)
     ? new Date((post.publishedAt || post.createdAt)).toLocaleDateString(isBn ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;
