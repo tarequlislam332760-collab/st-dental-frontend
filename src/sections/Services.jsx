@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { createPortal } from 'react-dom';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
@@ -200,6 +201,11 @@ const Service = ({ lang = 'bn' }) => {
         <span className="text-white/70 text-sm font-medium group-hover:text-white transition-colors leading-snug flex-1">
           {s.name}
         </span>
+        {findPage(s.name) && (
+          <Link to={'/service/' + findPage(s.name)} className="text-[10px] font-bold text-white/50 hover:text-cyan-300 whitespace-nowrap shrink-0 transition-colors">
+            {isBn ? 'বিস্তারিত →' : 'Details →'}
+          </Link>
+        )}
         <button onClick={() => setActiveSession(s.name)} className={c.btn}>
           <Lucide.CalendarClock size={11} />
           {isBn ? 'সেশন দেখুন' : 'View Sessions'}
@@ -296,3 +302,16 @@ const Service = ({ lang = 'bn' }) => {
 };
 
 export default Service;
+
+const SERVICE_SLUGS = [
+  ['laser-hair-removal', ['হেয়ার রিমুভাল', 'লোম অপসারণ', 'Hair Removal']],
+  ['dental-implant', ['ইমপ্লান্ট', 'Implant']],
+  ['root-canal-treatment', ['রুট ক্যানেল', 'Root Canal']],
+  ['teeth-whitening', ['হোয়াইটেনিং', 'Whitening']],
+  ['melasma-treatment', ['মেছতা', 'Melasma']],
+  ['tattoo-removal', ['ট্যাটু', 'Tattoo']],
+];
+function findPage(name = '') {
+  const hit = SERVICE_SLUGS.find(([, keys]) => keys.some(k => name.toLowerCase().includes(k.toLowerCase())));
+  return hit ? hit[0] : null;
+}
