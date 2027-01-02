@@ -138,7 +138,7 @@ const SessionModal = ({ serviceName, isBn, onClose }) => {
           </div>
         )}
 
-        <a href="tel:01616484616"
+        <a href="tel:01616484616" onClick={callOrWa}
           className="mt-6 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black text-xs uppercase tracking-widest py-3 rounded-full hover:from-cyan-400 hover:to-blue-500 transition-all">
           <Lucide.Phone size={14} /> {isBn ? 'সিরিয়াল নিতে কল করুন' : 'Call to Book'}
         </a>
@@ -287,7 +287,7 @@ const Service = ({ lang = 'bn' }) => {
 
         {/* CTA */}
         <Reveal delay={0.3} className="text-center mt-14">
-          <a href="tel:01616484616"
+          <a href="tel:01616484616" onClick={callOrWa}
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-black text-sm uppercase tracking-[2px] hover:from-cyan-400 hover:to-blue-500 transition-all shadow-lg shadow-cyan-500/25">
             <Lucide.Phone size={18} />
             {isBn ? 'সিরিয়াল নিতে কল করুন: 01616-484616' : 'Call for Appointment: 01616-484616'}
@@ -314,4 +314,11 @@ const SERVICE_SLUGS = [
 function findPage(name = '') {
   const hit = SERVICE_SLUGS.find(([, keys]) => keys.some(k => name.toLowerCase().includes(k.toLowerCase())));
   return hit ? hit[0] : null;
+}
+
+function callOrWa(e) {
+  if (!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
+    e.preventDefault();
+    window.open('https://wa.me/8801616484616', '_blank');
+  }
 }
