@@ -1,5 +1,6 @@
 import ScrollReveal from './components/ScrollReveal';
 import BlogPost from './pages/BlogPost';
+import ServicePage from './pages/ServicePage';
 import ClickRipple from './components/ClickRipple';
 import { CLINIC_MAP_URL, FACEBOOK_URL } from './utils/contactHelpers';
 import React, { useState, useEffect, useRef } from 'react';
@@ -340,6 +341,7 @@ const AppContent = () => {
         <Route path="/before-after" element={<BeforeAfterSlider lang={lang} />} />
         <Route path="/appointment" element={<Appointment lang={lang} />} />
         <Route path="/blog/:id" element={<BlogPost lang={lang} />} />
+        <Route path="/service/:slug" element={<ServicePage lang={lang} />} />
         <Route path="/testimonials" element={<Testimonials lang={lang} />} />
         <Route path="/st-admin-secure/login" element={<Login />} />
         <Route path="/st-admin-secure/*" element={<ProtectedRoute><AdminPanel lang={lang} /></ProtectedRoute>} />
